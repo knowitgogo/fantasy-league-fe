@@ -1,0 +1,31 @@
+<nav class="navbar">
+  <div class="logo">
+    <a routerLink="/dashboard"> Fantasy League </a>
+  </div>
+
+  <div class="menu">
+    @if (profile) {
+    <div class="navbar-stats">
+      <div class="stat-item">
+        🏆 {{ profile.fantasy_points }}
+      </div>
+
+      <div class="stat-item">
+        💰 ₹{{ profile.wallet_balance }}
+      </div>
+    </div>
+    }
+
+    <a routerLink="/dashboard"> Dashboard </a>
+
+    <a routerLink="/tournaments"> Tournaments </a>
+
+    <a routerLink="/my-teams"> My Teams </a>
+
+    <a routerLink="/leaderboard"> Leaderboard </a>
+
+    <a routerLink="/profile"> Profile </a>
+
+    <button (click)="logout()">Logout</button>
+  </div>
+</nav>

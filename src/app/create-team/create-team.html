@@ -1,0 +1,151 @@
+<app-navbar></app-navbar>
+<div class="page-container">
+  <h1>Create Fantasy Team</h1>
+
+  <div class="match-info">Match ID: {{ matchId }}</div>
+
+  <div class="selected-section">
+    <div class="team-name-section">
+      <label>Fantasy Team Name</label>
+
+      <input
+        type="text"
+        [(ngModel)]="teamName"
+        placeholder="Enter Team Name"
+      />
+    </div>
+    <h2>
+      Selected Players:
+      {{ selectedPlayers.length }}/11
+    </h2>
+
+    @if (errorMessage) {
+      <p class="error-message">
+        {{ errorMessage }}
+      </p>
+    }
+    @if (successMessage) {
+      <p class="success-message">
+        {{ successMessage }}
+      </p>
+    }
+
+    <div class="leadership">
+      <div class="leader-card">
+        <span>Captain</span>
+        <strong>
+          {{ $any(captain)?.player_name || 'Not Selected' }}
+        </strong>
+      </div>
+
+      <div class="leader-card">
+        <span>Vice Captain</span>
+        <strong>
+          {{
+            $any(viceCaptain)?.player_name || 'Not Selected'
+          }}
+        </strong>
+      </div>
+    </div>
+
+    @if (selectedPlayers.length === 0) {
+      <p>No players selected</p>
+    }
+
+    @for (player of selectedPlayers; track player.id) {
+      <div class="selected-player-row">
+        <span>
+          {{ $any(player).player_name }}
+        </span>
+
+        <div class="action-buttons">
+          <button
+            class="captain-btn"
+            (click)="setCaptain(player)"
+          >
+            Captain
+          </button>
+
+          <button
+            class="vc-btn"
+            (click)="setViceCaptain(player)"
+          >
+            Vice Captain
+          </button>
+        </div>
+      </div>
+    }
+    <div class="action-buttons">
+      <button class="save-btn" (click)="saveTeam()">
+        Save Team
+      </button>
+    </div>
+  </div>
+
+  <h2>{{ team1Name }} Players</h2>
+
+  <div class="player-list">
+    @for (
+      matchPlayer of team1Players;
+      track matchPlayer.id
+    ) {
+      <div class="player-card">
+        <input
+          type="checkbox"
+          [checked]="isSelected(matchPlayer.player)"
+          [disabled]="isDisabled(matchPlayer.player)"
+          (change)="togglePlayer(matchPlayer.player)"
+        />
+
+        <div class="player-info">
+          <div class="player-name">
+            {{ matchPlayer.player.player_name }}
+          </div>
+
+          <div class="player-details">
+            <span>
+              {{ matchPlayer.player.country }}
+            </span>
+
+            <span>
+              ₹{{ matchPlayer.player.player_price }}
+            </span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+  <h2>{{ team2Name }} Players</h2>
+
+  <div class="player-list">
+    @for (
+      matchPlayer of team2Players;
+      track matchPlayer.id
+    ) {
+      <div class="player-card">
+        <input
+          type="checkbox"
+          [checked]="isSelected(matchPlayer.player)"
+          [disabled]="isDisabled(matchPlayer.player)"
+          (change)="togglePlayer(matchPlayer.player)"
+        />
+
+        <div class="player-info">
+          <div class="player-name">
+            {{ matchPlayer.player.player_name }}
+          </div>
+
+          <div class="player-details">
+            <span>
+              {{ matchPlayer.player.country }}
+            </span>
+
+            <span>
+              ₹{{ matchPlayer.player.player_price }}
+            </span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<app-navbar></app-navbar>
+
+<div class="leaderboard-container">
+  <h1 class="page-title">Global Leaderboard</h1>
+
+  @for (user of leaderboards; track user.id) {
+    <div class="leaderboard-card">
+      <div class="rank-section">
+        @if ($index === 0) {
+          <span class="rank gold">🥇</span>
+        } @else if ($index === 1) {
+          <span class="rank silver">🥈</span>
+        } @else if ($index === 2) {
+          <span class="rank bronze">🥉</span>
+        } @else {
+          <span class="rank"> #{{ $index + 1 }} </span>
+        }
+      </div>
+
+      <div class="user-details">
+        <h3>{{ user.name }}</h3>
+
+        <p>
+          <strong> Fantasy Points: </strong>
+        </p>
+      </div>
+
+      <div class="points-section">
+        {{ user.fantasy_points }}
+      </div>
+    </div>
+  }
+</div>

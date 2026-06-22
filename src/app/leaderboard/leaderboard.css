@@ -1,0 +1,76 @@
+.leaderboard-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2c3e50;
+}
+
+.leaderboard-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px;
+    margin-bottom: 15px;
+
+    border-radius: 12px;
+
+    background: white;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.08);
+
+    transition: 0.3s;
+}
+
+.leaderboard-card:hover {
+    transform: translateY(-3px);
+}
+
+.rank-section {
+    width: 80px;
+    text-align: center;
+}
+
+.rank {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.gold {
+    font-size: 30px;
+}
+
+.silver {
+    font-size: 30px;
+}
+
+.bronze {
+    font-size: 30px;
+}
+
+.user-details {
+    flex: 1;
+    padding-left: 20px;
+}
+
+.user-details h3 {
+    margin: 0;
+}
+
+.user-details p {
+    margin-top: 8px;
+    color: #666;
+
+}
+
+.points-section {
+    font-size: 20px;
+    font-weight: bold;
+    color: green;
+}

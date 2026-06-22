@@ -1,0 +1,68 @@
+<app-navbar></app-navbar>
+
+<div class="teams-container">
+  <h1>My Teams</h1>
+
+  @for (team of savedTeams; track team.id) {
+    <div class="team-card">
+      <div class="team-header">
+        {{ team.team_name }}
+      </div>
+
+      <div class="team-info">
+        <p>
+          <strong>Match:</strong>
+          {{ team.match.team1.team_name }}
+          vs
+          {{ team.match.team2.team_name }}
+        </p>
+
+        <p>
+          <strong>Match Date:</strong>
+          {{ team.match.match_date }}
+        </p>
+
+        <p>
+          <strong>Status:</strong>
+          {{ team.match.status }}
+        </p>
+
+        <button (click)="toggleTeam(team.id)">
+          View Team
+        </button>
+
+        @if (expandedTeamId === team.id) {
+          <div class="players-section">
+            <h3>Selected Players</h3>
+
+            @for (player of team.players; track player.id) {
+              <div class="player-item">
+                {{ player.player_name }}
+
+                @if (player.pivot.is_captain) {
+                  <span class="captain-badge">
+                    Captain
+                  </span>
+                }
+
+                @if (player.pivot.is_vice_captain) {
+                  <span class="vc-badge">
+                    Vice Captain
+                  </span>
+                }
+              </div>
+            }
+          </div>
+        }
+       
+        <button (click)="editTeam(team.id)">
+          Edit Team
+        </button>
+
+        <button (click)="deleteTeam(team.id)">
+          Delete Team
+        </button>
+      </div>
+    </div>
+  }
+</div>

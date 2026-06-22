@@ -1,0 +1,26 @@
+<app-navbar></app-navbar>
+
+<div class="matches-container">
+  <h1>Matches</h1>
+
+  @for (match of matches; track match.id) {
+    <div class="match-card">
+      <h2>
+        {{ match.team1.team_name }}
+        vs
+        {{ match.team2.team_name }}
+      </h2>
+
+      <p class="status">Status: {{ match.status }}</p>
+
+      <p class="date">Match Date: {{ match.match_date }}</p>
+
+      <button (click)="createTeam(match.id)">
+        Create Fantasy Team
+      </button>
+    </div>
+  }
+  @if (matches.length === 0) {
+    <div class="empty-state">No Matches Found</div>
+  }
+</div>

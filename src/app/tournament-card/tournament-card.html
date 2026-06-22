@@ -1,0 +1,29 @@
+<div class="tournament-card">
+  <div class="card-content">
+    <h2>
+      {{ name }}
+    </h2>
+
+    <p class="status">
+      Status:
+
+      <span>
+        {{ status }}
+      </span>
+    </p>
+
+    <p class="date">
+      Start Date:
+      {{ startDate }}
+    </p>
+
+    <p class="date">
+      End Date:
+      {{ endDate }}
+    </p>
+  </div>
+
+  <button class="view-btn" (click)="viewMatches()">
+    View Matches
+  </button>
+</div>

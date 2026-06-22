@@ -1,0 +1,45 @@
+<app-navbar></app-navbar>
+
+@if (profile) {
+
+<div class="profile-container">
+
+  <div class="profile-card">
+
+    <div class="profile-header">
+
+      <div class="profile-avatar">
+        {{ profile.name.charAt(0).toUpperCase() }}
+      </div>
+
+      <h2>{{ profile.name }}</h2>
+
+      <p>{{ profile.email }}</p>
+
+    </div>
+
+    <div class="stats-grid">
+
+      <div class="stat-card">
+
+        <h3>Fantasy Points</h3>
+
+        <p>{{ profile.fantasy_points }}</p>
+
+      </div>
+
+      <div class="stat-card">
+
+        <h3>Wallet Balance</h3>
+
+        <p>₹{{ profile.wallet_balance }}</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+}

@@ -1,0 +1,35 @@
+.tournaments-container {
+    padding: 25px;
+
+    background: #f3f6fb;
+
+    min-height: 100vh;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+
+    font-weight: 700;
+
+    color: #111827;
+}
+
+.page-header p {
+    margin-top: 8px;
+
+    color: #6b7280;
+}
+
+.tournaments-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit,
+            minmax(300px, 1fr));
+
+    gap: 20px;
+}

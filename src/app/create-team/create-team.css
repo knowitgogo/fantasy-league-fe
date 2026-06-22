@@ -1,0 +1,153 @@
+.page-container {
+    padding: 24px;
+    background: #f8fafc;
+    min-height: calc(100vh - 70px);
+}
+
+h1 {
+    margin-bottom: 10px;
+    color: #111827;
+}
+
+.match-info {
+    color: #6b7280;
+    margin-bottom: 24px;
+}
+
+/* Selected Team Section */
+
+.selected-section {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.selected-section h2 {
+    margin-top: 0;
+}
+
+.leadership {
+    display: flex;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.leader-card {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f9fafb;
+}
+
+.leader-card span {
+    display: block;
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.leader-card strong {
+    color: #111827;
+}
+
+/* Selected Players */
+
+.selected-player-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.selected-player-row:last-child {
+    border-bottom: none;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.action-buttons button {
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.captain-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.vc-btn {
+    background: #64748b;
+    color: white;
+}
+
+.save-btn {
+    background: rgb(17, 201, 78);
+    color: white;
+}
+
+/* Players */
+
+.player-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.player-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: white;
+
+    padding: 14px 16px;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.player-card input {
+    margin: 0;
+    width: 18px;
+    height: 18px;
+}
+
+.player-info {
+    flex: 1;
+}
+
+.player-name {
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.player-details {
+    display: flex;
+    gap: 20px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.error-message {
+    color: #dc2626;
+    margin-bottom: 12px;
+}
+
+.success-message {
+    color: rgb(102, 199, 102);
+    margin-bottom:12px ;
+    font-weight: bold;
+}
