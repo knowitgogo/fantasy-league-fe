@@ -1,0 +1,151 @@
+<div class="players-container">
+
+    <div class="page-header">
+
+        <h2>Players Management</h2>
+
+        <button (click)="openCreateModal()">
+            Add Player
+        </button>
+
+
+    </div>
+    @if(successMessage){
+
+    <div class="success-message">
+
+        {{ successMessage }}
+
+    </div>
+
+    }
+
+    <div class="search-box">
+
+        <input type="text" placeholder="Search Player..." [(ngModel)]="searchText" (ngModelChange)="onSearchChange()">
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Player Name</th>
+
+                <th>Price</th>
+
+                <th>Age</th>
+
+                <th>Country</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr *ngFor="let player of paginatedPlayers">
+
+                <td>{{ player.player_name }}</td>
+
+                <td>{{ player.player_price }}</td>
+
+                <td>{{ player.age }}</td>
+
+                <td>{{ player.country }}</td>
+
+                <td>
+
+                    <button class="edit-btn" (click)="editPlayer(player)">
+                        Edit
+                    </button>
+
+                    <button class="delete-btn" (click)="deletePlayer(player.id)">
+
+                        Delete
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <div class="pagination">
+
+        <button (click)="previousPage()" [disabled]="currentPage === 1">
+
+            Previous
+
+        </button>
+
+        <span>
+
+            Page {{ currentPage }}
+            of
+            {{ totalPages }}
+
+        </span>
+
+        <button (click)="nextPage()" [disabled]="currentPage === totalPages">
+
+            Next
+
+        </button>
+
+    </div>
+
+    @if(showCreateModal){
+
+    <div class="modal-backdrop">
+
+        <div class="modal">
+
+            <h2>
+
+                {{ isEditMode ? 'Edit Player' : 'Add Player' }}
+
+            </h2>
+
+            <form [formGroup]="playerForm" (ngSubmit)="isEditMode ? updatePlayer() : addPlayer()">
+
+                <input type="text" placeholder="Player Name" formControlName="player_name">
+
+                <input type="number" placeholder="Player Price" formControlName="player_price">
+
+                <input type="number" placeholder="Age" formControlName="age">
+
+                <input type="text" placeholder="Country" formControlName="country">
+
+                <div class="modal-buttons">
+
+                    <button type="button" (click)="closeCreateModal()">
+
+                        Cancel
+
+                    </button>
+
+                    <button type="submit">
+
+                        {{ isEditMode ? 'Update' : 'Save' }}
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    }
+
+</div>

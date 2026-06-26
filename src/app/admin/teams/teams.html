@@ -1,0 +1,172 @@
+<div class="teams-container">
+
+    <div class="page-header">
+
+        <h2>Teams</h2>
+
+        <button (click)="openCreateModal()">
+            Add Team
+        </button>
+
+    </div>
+
+    @if(successMessage){
+
+    <div class="success-message">
+
+        {{ successMessage }}
+
+    </div>
+
+    }
+
+    <input type="text" placeholder="Search Team" [(ngModel)]="searchText">
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Team Name</th>
+
+                <th>Players</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @for(team of paginatedTeams; track team.id){
+
+            <tr>
+
+                <td>
+
+                    <a (click)="viewTeam(team.id)">
+
+                        {{team.team_name}}
+
+                    </a>
+
+                </td>
+
+                <td>
+
+                    {{ team.players.length }}
+
+                </td>
+
+                <td>
+
+                    <button (click)="editTeam(team)">
+
+                        Edit
+
+                    </button>
+
+                    <button (click)="deleteTeam(team.id)">
+
+                        Delete
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+            }
+
+        </tbody>
+
+    </table>
+
+    <div class="pagination">
+
+        <button (click)="previousPage()" [disabled]="currentPage==1">
+
+            Previous
+
+        </button>
+
+        <span>
+
+            Page {{currentPage}}
+
+            of
+
+            {{totalPages}}
+
+        </span>
+
+        <button (click)="nextPage()" [disabled]="currentPage==totalPages">
+
+            Next
+
+        </button>
+
+    </div>
+
+</div>
+
+@if(showCreateModal){
+
+<div class="modal-backdrop">
+
+    <div class="modal">
+
+        <h2>
+
+            {{isEditMode ? 'Edit Team' : 'Add Team'}}
+
+        </h2>
+
+        <form [formGroup]="teamForm" (ngSubmit)="isEditMode ? updateTeam() : addTeam()">
+
+            <input type="text" placeholder="Team Name" formControlName="name">
+
+            <h4>Select Players</h4>
+
+            <div class="players-list">
+
+                @for(player of players; track player.id){
+
+                <label>
+
+                    <input type="checkbox" [value]="player.id" [checked]="teamForm.value.players?.includes(player.id)"
+                        (change)="onPlayerChange($event)">
+
+                    {{player.player_name}}
+
+                </label>
+
+                }
+
+            </div>
+
+            <div class="modal-buttons">
+
+                <button type="button" (click)="closeCreateModal()">
+
+                    Cancel
+
+                </button>
+
+                <button type="submit">
+
+                    {{isEditMode ? 'Update' : 'Save'}}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+}

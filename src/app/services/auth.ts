@@ -1,32 +1,33 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, tap } from 'rxjs';
+import { UserStateService } from './user-state';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private userState: UserStateService,
+  ) {}
 
-  // isLoggedIn = false;
-  // login(
-  //   email: string,
-  //   password: string,
-  // ): Observable<boolean> {
-  //   this.isLoggedIn = true;
-  //   console.log(this.isLoggedIn);
+  //private apiUrl = 'http://127.0.0.1:8000/api';
 
-  //   return of(true);
-  // }
-  // logout() {
-  //   this.isLoggedIn = false;
+  register(name: string, email: string, password: string) {
+    return this.http.post(
+      'http://127.0.0.1:8000/api/register-api',
+      {
+        name,
+        email,
+        password,
+      },
+    );
+  }
 
-  // }
-
-  private apiUrl = 'http://127.0.0.1:8000';
   login(email: string, password: string): Observable<any> {
     return this.http
-      .post(`${this.apiUrl}/login-api`, {
+      .post(`http://127.0.0.1:8000/login-api`, {
         email,
         password,
       })
@@ -38,14 +39,24 @@ export class AuthService {
             'user',
             JSON.stringify(response.user),
           );
+          //behaviour subject
+          this.userState.setUser(response.user);
         }),
       );
   }
 
   logout() {
+    return this.http.post(
+      'http://127.0.0.1:8000/api/logout-api',
+      {},
+    );
+  }
+  clearAuth() {
     localStorage.removeItem('token');
 
     localStorage.removeItem('user');
+
+    this.userState.clearUser();
   }
 
   getToken() {

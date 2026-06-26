@@ -1,0 +1,57 @@
+<h2>
+
+    {{ match?.team1?.team_name }}
+
+    vs
+
+    {{ match?.team2?.team_name }}
+
+</h2>
+
+<table>
+
+    <thead>
+
+        <tr>
+
+            <th>Player</th>
+
+            <th>Current Score</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @for(player of players; track player.player.id){
+
+        <tr>
+
+            <td>
+
+                {{ player.player.player_name }}
+
+            </td>
+
+            <td>
+
+                <input
+                    type="number"
+                    [(ngModel)]="scores[player.player.id]">
+
+            </td>
+
+        </tr>
+
+        }
+
+    </tbody>
+
+</table>
+
+<button (click)="saveScores()">
+
+    Save Scores
+
+</button>

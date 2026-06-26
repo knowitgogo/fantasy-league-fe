@@ -13,7 +13,7 @@ export class ProfileService {
   getProfile() {
 
     return this.http.get(
-      'http://127.0.0.1:8000/profile-api'
+      'http://127.0.0.1:8000/api/profile-api'
     );
 
   }

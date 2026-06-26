@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+} from '@angular/core';
 import {
   Router,
   RouterLink,
@@ -6,6 +9,7 @@ import {
 } from '@angular/router';
 import { AuthService } from '../services/auth';
 import { ProfileService } from '../services/profile';
+import { UserStateService } from '../services/user-state';
 @Component({
   selector: 'app-navbar',
   standalone: true,
@@ -18,6 +22,8 @@ export class Navbar {
     private authService: AuthService,
     private router: Router,
     private profileService: ProfileService,
+    private cdr: ChangeDetectorRef,
+    private userState: UserStateService,
   ) {}
   profile: any = null;
 
@@ -25,15 +31,31 @@ export class Navbar {
     this.profileService.getProfile().subscribe({
       next: (data: any) => {
         this.profile = data;
+        this.cdr.detectChanges();
       },
 
       error: (err) => {
         console.log(err);
       },
     });
+    //behaviour subject
+    this.userState.user$.subscribe((user) => {
+      if (user) {
+        this.profile = user;
+      }
+    });
   }
   logout() {
-    this.authService.logout();
-    // this.router.navigate(['/login']);
+    this.authService.logout().subscribe({
+      next: () => {
+        this.authService.clearAuth();
+        this.router.navigate(['/login']);
+      },
+      error: () => {
+        this.authService.clearAuth();
+
+        this.router.navigate(['/login']);
+      },
+    });
   }
 }

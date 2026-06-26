@@ -1,35 +1,29 @@
 <div class="auth-container">
   <div class="auth-card">
-    <div class="logo">🏆</div>
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <div class="logo">🏆</div>
 
-    <h1>Fantasy League</h1>
+      <h1>Fantasy League</h1>
 
-    <p class="subtitle">Login to continue</p>
+      <p class="subtitle">Login to continue</p>
 
-    <input
-      type="email"
-      placeholder="Enter Email"
-      [(ngModel)]="loginData.email"
-    />
+      <input type="email" placeholder="Enter Email" formControlName="email" />
 
-    <input
-      type="password"
-      placeholder="Enter Password"
-      [(ngModel)]="loginData.password"
-    />
+      <input type="password" placeholder="Enter Password" formControlName="password" />
 
-    @if (errorMessage) {
+      @if (errorMessage) {
       <p class="error">
         {{ errorMessage }}
       </p>
-    }
+      }
 
-    <button (click)="login()">Login</button>
+      <button type="submit" [disabled]="loginForm.invalid">Login</button>
 
-    <p class="auth-link">
-      Don't have an account?
+      <p class="auth-link">
+        Don't have an account?
 
-      <a routerLink="/register"> Register </a>
-    </p>
+        <a routerLink="/register"> Register </a>
+      </p>
+    </form>
   </div>
 </div>

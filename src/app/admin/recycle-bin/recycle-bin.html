@@ -1,0 +1,159 @@
+<div class="recycle-container">
+
+    <h2>Recycle Bin</h2>
+
+    <h3>Deleted Tournaments</h3>
+
+    <table>
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Deleted At</th>
+
+        </tr>
+
+        @for(item of tournaments;track item.id){
+
+        <tr>
+
+            <td>{{item.name}}</td>
+
+            <td>{{item.deleted_at | date:'dd MMM yyyy'}}</td>
+
+        </tr>
+
+        }
+
+    </table>
+
+    <hr>
+
+    <h3>Deleted Teams</h3>
+
+    <table>
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Deleted At</th>
+
+        </tr>
+
+        @for(item of teams;track item.id){
+
+        <tr>
+
+            <td>{{item.team_name}}</td>
+
+            <td>{{item.deleted_at | date:'dd MMM yyyy'}}</td>
+
+        </tr>
+
+        }
+
+    </table>
+
+    <hr>
+
+    <h3>Deleted Players</h3>
+
+    <table>
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Deleted At</th>
+
+        </tr>
+
+        @for(item of players;track item.id){
+
+        <tr>
+
+            <td>{{item.player_name}}</td>
+
+            <td>{{item.deleted_at | date:'dd MMM yyyy'}}</td>
+
+        </tr>
+
+        }
+
+    </table>
+
+    <hr>
+
+    <h3>Deleted Matches</h3>
+
+    <table>
+
+        <tr>
+
+            <th>Match</th>
+
+            <th>Deleted At</th>
+
+        </tr>
+
+        @for(item of matches;track item.id){
+
+        <tr>
+
+            <td>
+
+                {{item.team1.team_name}}
+
+                vs
+
+                {{item.team2.team_name}}
+
+            </td>
+
+            <td>
+
+                {{item.deleted_at | date:'dd MMM yyyy'}}
+
+            </td>
+
+        </tr>
+
+        }
+
+    </table>
+
+    <hr>
+
+    <h3>Deleted Users</h3>
+
+    <table>
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Email</th>
+
+            <th>Deleted At</th>
+
+        </tr>
+
+        @for(item of users;track item.id){
+
+        <tr>
+
+            <td>{{item.name}}</td>
+
+            <td>{{item.email}}</td>
+
+            <td>{{item.deleted_at | date:'dd MMM yyyy'}}</td>
+
+        </tr>
+
+        }
+
+    </table>
+
+</div>

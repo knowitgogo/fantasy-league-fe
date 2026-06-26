@@ -1,0 +1,49 @@
+<h2>
+
+    {{ match?.team1?.team_name }}
+
+    vs
+
+    {{ match?.team2?.team_name }}
+
+</h2>
+
+<table>
+
+    <thead>
+
+        <tr>
+
+            <th>Rank</th>
+
+            <th>User</th>
+
+            <th>Fantasy Points</th>
+
+            <th>Wallet</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @for(item of leaderboards; track item.id){
+
+        <tr>
+
+            <td>#{{ item.rank }}</td>
+
+            <td>{{ item.user.name }}</td>
+
+            <td>{{ item.total_points }}</td>
+
+            <td>₹{{ item.user.wallet_balance }}</td>
+
+        </tr>
+
+        }
+
+    </tbody>
+
+</table>

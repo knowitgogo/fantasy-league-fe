@@ -10,7 +10,7 @@ export class DashboardService {
 
   getDashboardData() {
     return this.http.get<DashboardData>(
-      'http://127.0.0.1:8000/dashboard-data',
+      'http://127.0.0.1:8000/api/dashboard-data',
     );
   }
 }

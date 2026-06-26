@@ -1,0 +1,39 @@
+<h2>Global Leaderboard</h2>
+
+<table>
+
+    <thead>
+
+        <tr>
+
+            <th>Rank</th>
+
+            <th>User</th>
+
+            <th>Fantasy Points</th>
+            <th>Wallet Balance</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @for(user of users; track user.id){
+
+        <tr>
+
+            <td>#{{ user.rank }}</td>
+
+            <td>{{ user.name }}</td>
+
+            <td>{{ user.fantasy_points }}</td>
+            <td>{{ user.wallet_balance }}</td>
+
+        </tr>
+
+        }
+
+    </tbody>
+
+</table>

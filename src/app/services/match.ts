@@ -17,7 +17,7 @@ export class MatchService {
 
     return this.http.get<Match[]>(
 
-      `http://127.0.0.1:8000/matches-data/${tournamentId}`
+      `http://127.0.0.1:8000/api/matches-data/${tournamentId}`
 
     );
 

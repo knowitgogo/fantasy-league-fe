@@ -3,7 +3,7 @@ import {
   OnInit,
   ChangeDetectorRef,
 } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Navbar } from '../navbar/navbar';
 import { TournamentService } from '../services/tournament';
 import { Tournament } from '../models/tournament';
@@ -23,6 +23,7 @@ export class Tournaments implements OnInit {
     private router: Router,
     private tournamentService: TournamentService,
     private cdr: ChangeDetectorRef,
+    private route: ActivatedRoute,
   ) {}
 
   ngOnInit() {
@@ -33,7 +34,12 @@ export class Tournaments implements OnInit {
 
         this.cdr.detectChanges();
       });
-  }
+  } 
+  // before route resolver
+  // ngOnInit() {
+  //   this.tournaments =
+  //     this.route.snapshot.data['tournaments'];
+  // }
 
   viewMatches(id: number) {
     this.router.navigate(['/matches', id]);

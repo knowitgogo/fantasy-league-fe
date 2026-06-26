@@ -31,13 +31,13 @@ export class FantasyTeamService {
   // }
   saveTeamApi(matchId: number, teamData: any) {
     return this.http.post(
-      `http://127.0.0.1:8000/store-team-api/${matchId}`,
+      `http://127.0.0.1:8000/api/store-team-api/${matchId}`,
 
       teamData,
     );
   }
 
-  // getTeams() {
+  // geMyTeams() {
   //   return this.savedTeams;
   // }
   // //when user click delete team in my teams, the my-teams component calls this
@@ -50,33 +50,33 @@ export class FantasyTeamService {
   //     JSON.stringify(this.savedTeams),
   //   );
   // }
-  getTeamsApi() {
+  getMyTeamsApi() {
     return this.http.get(
-      'http://127.0.0.1:8000/my-teams-api',
+      'http://127.0.0.1:8000/api/my-teams-api',
     );
   }
 
   deleteTeamApi(id: number) {
     return this.http.delete(
-      `http://127.0.0.1:8000/delete-team-api/${id}`,
+      `http://127.0.0.1:8000/api/delete-team-api/${id}`,
     );
   }
 
   getTeamForEdit(id: number) {
     return this.http.get(
-      `http://127.0.0.1:8000/edit-team-api/${id}`,
+      `http://127.0.0.1:8000/api/edit-team-api/${id}`,
     );
   }
   updateTeamApi(teamId: number, teamData: any) {
     return this.http.put(
-      `http://127.0.0.1:8000/update-team-api/${teamId}`,
+      `http://127.0.0.1:8000/api/update-team-api/${teamId}`,
       teamData,
     );
   }
 
   getGlobalLeaderboard() {
     return this.http.get(
-      'http://127.0.0.1:8000/global-leaderboard-api',
+      'http://127.0.0.1:8000/api/global-leaderboard-api',
     );
   }
 }

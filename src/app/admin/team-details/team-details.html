@@ -1,0 +1,77 @@
+<div class="team-details">
+
+    <h2>
+
+        {{ team?.team_name }}
+
+    </h2>
+
+    <p>
+
+        Total Players :
+
+        {{ team?.players?.length }}
+
+    </p>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Player</th>
+
+                <th>Country</th>
+
+                <th>Age</th>
+
+                <th>Price</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @for(player of team?.players; track player.id){
+
+            <tr>
+
+                <td>
+
+                    {{ player.player_name }}
+
+                </td>
+
+                <td>
+
+                    {{ player.country }}
+
+                </td>
+
+                <td>
+
+                    {{ player.age }}
+
+                </td>
+
+                <td>
+
+                    {{ player.player_price }}
+
+                </td>
+
+            </tr>
+
+            }
+
+        </tbody>
+
+    </table>
+
+    <button (click)="goBack()">
+        Back
+    </button>
+
+</div>

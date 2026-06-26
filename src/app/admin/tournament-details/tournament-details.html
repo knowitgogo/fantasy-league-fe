@@ -1,0 +1,187 @@
+<div class="details-container">
+
+    <h1>{{ tournament?.name }}</h1>
+
+    <p>
+
+        Status :
+        {{ tournament?.status }}
+
+    </p>
+
+    <p>
+
+        {{ tournament?.start_date }}
+
+        -
+
+        {{ tournament?.end_date }}
+
+    </p>
+
+</div>
+<div class="teams-card">
+
+    <h2>Participating Teams</h2>
+
+    <div class="teams">
+
+        @for(team of tournament?.teams; track team.id){
+
+        <span class="team-chip">
+
+            {{ team.team_name }}
+
+        </span>
+
+        }
+
+    </div>
+
+</div>
+<div class="match-card">
+
+    <h2>Create Match</h2>
+
+    <form [formGroup]="matchForm" (ngSubmit)="isEditMode ? updateMatch() : createMatch()">
+
+        <select formControlName="team1_id">
+
+            <option value="">Select Team 1</option>
+
+            @for(team of tournament?.teams; track team.id){
+
+            <option [value]="team.id">
+
+                {{ team.team_name }}
+
+            </option>
+
+            }
+
+        </select>
+
+        <select formControlName="team2_id">
+
+            <option value="">Select Team 2</option>
+
+            @for(team of tournament?.teams; track team.id){
+
+            <option [value]="team.id">
+
+                {{ team.team_name }}
+
+            </option>
+
+            }
+
+        </select>
+
+        <input type="datetime-local" formControlName="match_date">
+
+        <select formControlName="status">
+
+            <option value="Upcoming">Upcoming</option>
+
+            <option value="Live">Live</option>
+
+            <option value="Completed">Completed</option>
+
+        </select>
+
+        <button type="submit">
+
+            Create Match
+
+        </button>
+
+    </form>
+
+</div>
+<div class="matches-card">
+
+    <h2>Matches</h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Match</th>
+
+                <th>Date</th>
+
+                <th>Status</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @for(match of tournament?.matches; track match.id){
+
+            <tr>
+
+                <td>
+
+                    {{ match.team1.team_name }}
+
+                    vs
+
+                    {{ match.team2.team_name }}
+
+                </td>
+
+                <td>
+
+                    {{ match.match_date }}
+
+                </td>
+
+                <td>
+
+                    {{ match.status }}
+
+                </td>
+
+                <td>
+
+                    <button (click)="editMatch(match)">
+                        Edit
+                    </button>
+
+                    <button (click)="deleteMatch(match.id)">
+                        Delete
+                    </button>
+
+                    <button (click)="managePlayers(match.id)">
+                        Playing XI
+                    </button>
+
+                    <button (click)="manageScores(match.id)">
+                        Scores
+                    </button>
+
+                    <button (click)="generateLeaderboard(match.id)">
+                        Generate Leaderboard
+                    </button>
+
+                    <button (click)="viewLeaderboard(match.id)">
+                        View Leaderboard
+                    </button>
+
+                </td>
+
+            </tr>
+
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

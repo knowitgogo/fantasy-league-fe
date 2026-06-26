@@ -19,11 +19,11 @@ export class MyTeams {
     private cdr: ChangeDetectorRef,
   ) {}
   // ngOnInit() {
-  //   this.savedTeams = this.fantasyTeamService.getTeams();
+  //   this.savedTeams = this.fantasyTeamService.getMyTeams();
   // }
   ngOnInit() {
     this.fantasyTeamService
-      .getTeamsApi()
+      .getMyTeamsApi()
       .subscribe((data: any) => {
         this.savedTeams = data;
         this.cdr.detectChanges();

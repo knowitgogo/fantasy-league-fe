@@ -1,0 +1,113 @@
+<div class="users-container">
+
+    <div class="page-header">
+
+        <h2>
+
+            Registered Users
+
+        </h2>
+
+    </div>
+
+    <input type="text" placeholder="Search User" [(ngModel)]="searchText">
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Name</th>
+
+                <th>Email</th>
+
+                <th>Wallet</th>
+
+                <th>Fantasy Points</th>
+
+                <th>Joined</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @for(user of paginatedUsers;track user.id){
+
+            <tr>
+
+                <td>
+
+                    {{user.id}}
+
+                </td>
+
+                <td>
+
+                    {{user.name}}
+
+                </td>
+
+                <td>
+
+                    {{user.email}}
+
+                </td>
+
+                <td>
+
+                    ₹{{user.wallet_balance}}
+
+                </td>
+
+                <td>
+
+                    {{user.fantasy_points}}
+
+                </td>
+
+                <td>
+
+                    {{user.created_at | date:'dd MMM yyyy'}}
+
+                </td>
+
+            </tr>
+
+            }
+
+        </tbody>
+
+    </table>
+
+    <div class="pagination">
+
+        <button (click)="previousPage()" [disabled]="currentPage==1">
+
+            Previous
+
+        </button>
+
+        <span>
+
+            Page {{currentPage}}
+
+            of
+
+            {{totalPages}}
+
+        </span>
+
+        <button (click)="nextPage()" [disabled]="currentPage==totalPages">
+
+            Next
+
+        </button>
+
+    </div>
+
+</div>

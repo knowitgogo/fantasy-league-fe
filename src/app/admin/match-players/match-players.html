@@ -1,0 +1,56 @@
+<h2>
+    {{ match?.team1?.team_name }}
+    vs
+    {{ match?.team2?.team_name }}
+</h2>
+
+<div class="teams-container">
+
+    <div class="team">
+
+        <h3>{{ match?.team1?.team_name }}</h3>
+
+        @for(player of team1Players; track player.id){
+
+        <label>
+
+            <input type="checkbox" [checked]="selectedPlayers.includes(player.id)"
+                (change)="togglePlayer(player.id,$event)">
+
+            {{ player.player_name }}
+
+        </label>
+
+        <br>
+
+        }
+
+    </div>
+
+    <div class="team">
+
+        <h3>{{ match?.team2?.team_name }}</h3>
+
+        @for(player of team2Players; track player.id){
+
+        <label>
+
+            <input type="checkbox" [checked]="selectedPlayers.includes(player.id)"
+                (change)="togglePlayer(player.id,$event)">
+            {{ player.player_name }}
+
+        </label>
+
+        <br>
+
+        }
+
+    </div>
+
+</div>
+
+<button (click)="savePlayers()">
+
+    Save Playing XI
+
+</button>

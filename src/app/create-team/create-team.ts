@@ -51,7 +51,7 @@ export class CreateTeam {
     );
 
     this.playerService
-      .getPlayers(this.matchId)
+      .getPlayingPlayers(this.matchId)
       .subscribe((data: any) => {
         this.team1Name = data.team1Name;
 

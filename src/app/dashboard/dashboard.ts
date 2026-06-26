@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal, computed } from '@angular/core';
 import { Navbar } from '../navbar/navbar';
 import { DashboardService } from '../services/dashboard';
 import { ChangeDetectorRef } from '@angular/core';
@@ -16,28 +16,28 @@ export class Dashboard {
     private cdr: ChangeDetectorRef,
   ) {}
 
-  myTeams = 0;
+  myTeams = signal(0);
 
-  matchesJoined = 0;
+  matchesJoined = signal(0);
 
-  rank = 0;
+  rank = signal(0);
 
   upcomingMatch: any = null;
 
   upcomingMatches: any[] = [];
 
   liveMatches: any[] = [];
-  loading = true;
+  loading = signal(true);
   errorMessage = '';
 
   ngOnInit() {
     this.dashboardService.getDashboardData().subscribe({
       next: (data: any) => {
-        this.myTeams = data.myTeams;
+        this.myTeams.set(data.myTeams);
 
-        this.matchesJoined = data.matchesJoined;
+        this.matchesJoined.set(data.matchesJoined);
 
-        this.rank = data.rank;
+        this.rank.set(data.rank);
 
         this.upcomingMatch = data.upcomingMatch;
 
@@ -45,7 +45,7 @@ export class Dashboard {
 
         this.liveMatches = data.liveMatches;
 
-        this.loading = false;
+        this.loading.set(false);
 
         this.cdr.detectChanges();
       },
@@ -53,7 +53,7 @@ export class Dashboard {
       error: () => {
         this.errorMessage = 'Unable to load dashboard';
 
-        this.loading = false;
+        this.loading.set(false);
 
         this.cdr.detectChanges();
       },

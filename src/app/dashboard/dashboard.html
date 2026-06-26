@@ -6,7 +6,7 @@
       {{ errorMessage }}
     </h2>
   }
-  @if (loading) {
+  @if (loading()) {
     <h2>Loading Dashboard...</h2>
   } @else {
     <h1 class="page-title">Dashboard</h1>
@@ -14,17 +14,17 @@
     <div class="stats-container">
       <div class="stat-card">
         <h3>👥 My Teams</h3>
-        <p>{{ myTeams }}</p>
+        <p>{{ myTeams() }}</p>
       </div>
 
       <div class="stat-card">
         <h3>🏏 Matches Joined</h3>
-        <p>{{ matchesJoined }}</p>
+        <p>{{ matchesJoined() }}</p>
       </div>
 
       <div class="stat-card">
         <h3>🏆 Rank</h3>
-        <p>#{{ rank }}</p>
+        <p>#{{ rank() }}</p>
       </div>
     </div>
 
