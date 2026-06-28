@@ -1,14 +1,40 @@
 <div class="teams-container">
 
+    <!-- ==========================
+         PAGE HEADER
+    =========================== -->
+
     <div class="page-header">
 
-        <h2>Teams</h2>
+        <div>
 
-        <button (click)="openCreateModal()">
-            Add Team
+            <p class="page-subtitle">
+
+                Team Management
+
+            </p>
+
+            <h1 class="page-title">
+
+                Teams
+
+            </h1>
+
+        </div>
+
+        <button
+            class="primary-btn"
+            (click)="openCreateModal()">
+
+            + Add Team
+
         </button>
 
     </div>
+
+    <!-- ==========================
+         SUCCESS MESSAGE
+    =========================== -->
 
     @if(successMessage){
 
@@ -20,73 +46,123 @@
 
     }
 
-    <input type="text" placeholder="Search Team" [(ngModel)]="searchText">
+    <!-- ==========================
+         SEARCH
+    =========================== -->
 
-    <table>
+    <div class="toolbar">
 
-        <thead>
+        <input
 
-            <tr>
+            class="search-box"
 
-                <th>Team Name</th>
+            type="text"
 
-                <th>Players</th>
+            placeholder="Search teams..."
 
-                <th>Actions</th>
+            [(ngModel)]="searchText">
 
-            </tr>
+    </div>
 
-        </thead>
+    <!-- ==========================
+         TABLE
+    =========================== -->
 
-        <tbody>
+    <div class="table-card">
 
-            @for(team of paginatedTeams; track team.id){
+        <table>
 
-            <tr>
+            <thead>
 
-                <td>
+                <tr>
 
-                    <a (click)="viewTeam(team.id)">
+                    <th>Team Name</th>
 
-                        {{team.team_name}}
+                    <th>Players</th>
 
-                    </a>
+                    <th width="220">
 
-                </td>
+                        Actions
 
-                <td>
+                    </th>
 
-                    {{ team.players.length }}
+                </tr>
 
-                </td>
+            </thead>
 
-                <td>
+            <tbody>
 
-                    <button (click)="editTeam(team)">
+                @for(team of paginatedTeams; track team.id){
 
-                        Edit
+                <tr>
 
-                    </button>
+                    <td>
 
-                    <button (click)="deleteTeam(team.id)">
+                        <a
 
-                        Delete
+                            class="team-link"
 
-                    </button>
+                            (click)="viewTeam(team.id)">
 
-                </td>
+                            {{ team.team_name }}
 
-            </tr>
+                        </a>
 
-            }
+                    </td>
 
-        </tbody>
+                    <td>
 
-    </table>
+                        {{ team.players.length }}
+
+                    </td>
+
+                    <td class="actions">
+
+                        <button
+
+                            class="edit-btn"
+
+                            (click)="editTeam(team)">
+
+                            Edit
+
+                        </button>
+
+                        <button
+
+                            class="delete-btn"
+
+                            (click)="deleteTeam(team.id)">
+
+                            Delete
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- ==========================
+         PAGINATION
+    =========================== -->
 
     <div class="pagination">
 
-        <button (click)="previousPage()" [disabled]="currentPage==1">
+        <button
+
+            class="page-btn"
+
+            (click)="previousPage()"
+
+            [disabled]="currentPage==1">
 
             Previous
 
@@ -94,15 +170,23 @@
 
         <span>
 
-            Page {{currentPage}}
+            Page
+
+            {{ currentPage }}
 
             of
 
-            {{totalPages}}
+            {{ totalPages }}
 
         </span>
 
-        <button (click)="nextPage()" [disabled]="currentPage==totalPages">
+        <button
+
+            class="page-btn"
+
+            (click)="nextPage()"
+
+            [disabled]="currentPage==totalPages">
 
             Next
 
@@ -112,52 +196,99 @@
 
 </div>
 
+<!-- ==========================
+     MODAL
+=========================== -->
+
 @if(showCreateModal){
 
 <div class="modal-backdrop">
 
-    <div class="modal">
+    <div class="modal-card">
 
         <h2>
 
-            {{isEditMode ? 'Edit Team' : 'Add Team'}}
+            {{ isEditMode ? 'Edit Team' : 'Add Team' }}
 
         </h2>
 
-        <form [formGroup]="teamForm" (ngSubmit)="isEditMode ? updateTeam() : addTeam()">
+        <form
 
-            <input type="text" placeholder="Team Name" formControlName="name">
+            [formGroup]="teamForm"
 
-            <h4>Select Players</h4>
+            (ngSubmit)="isEditMode ? updateTeam() : addTeam()">
 
-            <div class="players-list">
-
-                @for(player of players; track player.id){
+            <div class="form-group">
 
                 <label>
 
-                    <input type="checkbox" [value]="player.id" [checked]="teamForm.value.players?.includes(player.id)"
-                        (change)="onPlayerChange($event)">
-
-                    {{player.player_name}}
+                    Team Name
 
                 </label>
 
-                }
+                <input
+
+                    type="text"
+
+                    formControlName="name">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+
+                    Select Players
+
+                </label>
+
+                <div class="players-list">
+
+                    @for(player of players; track player.id){
+
+                    <label class="player-item">
+
+                        <input
+
+                            type="checkbox"
+
+                            [value]="player.id"
+
+                            [checked]="teamForm.value.players?.includes(player.id)"
+
+                            (change)="onPlayerChange($event)">
+
+                        {{ player.player_name }}
+
+                    </label>
+
+                    }
+
+                </div>
 
             </div>
 
             <div class="modal-buttons">
 
-                <button type="button" (click)="closeCreateModal()">
+                <button
+
+                    class="cancel-btn"
+
+                    type="button"
+
+                    (click)="closeCreateModal()">
 
                     Cancel
 
                 </button>
 
-                <button type="submit">
+                <button
 
-                    {{isEditMode ? 'Update' : 'Save'}}
+                    class="save-btn"
+
+                    type="submit">
+
+                    {{ isEditMode ? 'Update Team' : 'Save Team' }}
 
                 </button>
 

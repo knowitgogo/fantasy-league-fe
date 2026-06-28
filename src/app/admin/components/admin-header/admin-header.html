@@ -1,7 +1,25 @@
-<header>
+<header class="admin-header">
+  <div class="header-left">
+    <div class="page-info">
+      <p class="page-label">ADMIN PANEL</p>
 
-  <h2>
-    Fantasy League Admin
-  </h2>
+      <h2>Fantasy League</h2>
+    </div>
+  </div>
 
+  <div class="header-right">
+    <div class="admin-profile">
+      <div class="avatar">A</div>
+
+      <div class="admin-info">
+        <span class="admin-name"> Administrator </span>
+
+        <span class="admin-role"> Super Admin </span>
+      </div>
+    </div>
+
+    <button class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+  </div>
 </header>

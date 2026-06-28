@@ -5,19 +5,38 @@
 
       <h1>Fantasy League</h1>
 
-      <p class="subtitle">Login to continue</p>
+      <p class="subtitle">
+        Welcome back! Login to continue
+      </p>
 
-      <input type="email" placeholder="Enter Email" formControlName="email" />
+      <input
+        type="email"
+        placeholder="Email Address"
+        formControlName="email"
+      />
 
-      <input type="password" placeholder="Enter Password" formControlName="password" />
+      <input
+        type="password"
+        placeholder="Password"
+        formControlName="password"
+      />
 
       @if (errorMessage) {
-      <p class="error">
-        {{ errorMessage }}
-      </p>
+        <p class="error">
+          {{ errorMessage }}
+        </p>
       }
 
-      <button type="submit" [disabled]="loginForm.invalid">Login</button>
+      <button
+        type="submit"
+        [disabled]="loginForm.invalid || loading"
+      >
+        @if (loading) {
+          Logging in...
+        } @else {
+          Login
+        }
+      </button>
 
       <p class="auth-link">
         Don't have an account?

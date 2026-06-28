@@ -16,7 +16,7 @@ export class AuthService {
 
   register(name: string, email: string, password: string) {
     return this.http.post(
-      'http://127.0.0.1:8000/api/register-api',
+      'http://127.0.0.1:8000/register-api',
       {
         name,
         email,

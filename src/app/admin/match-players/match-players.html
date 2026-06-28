@@ -1,56 +1,109 @@
-<h2>
-    {{ match?.team1?.team_name }}
-    vs
-    {{ match?.team2?.team_name }}
-</h2>
+<div class="playingxi-container">
 
-<div class="teams-container">
+    <div class="page-header">
 
-    <div class="team">
+        <div>
 
-        <h3>{{ match?.team1?.team_name }}</h3>
+            <p class="page-subtitle">
 
-        @for(player of team1Players; track player.id){
+                Match Management
 
-        <label>
+            </p>
 
-            <input type="checkbox" [checked]="selectedPlayers.includes(player.id)"
-                (change)="togglePlayer(player.id,$event)">
+            <h1 class="page-title">
 
-            {{ player.player_name }}
+                {{ match?.team1?.team_name }}
 
-        </label>
+                VS
 
-        <br>
+                {{ match?.team2?.team_name }}
 
-        }
+            </h1>
+
+        </div>
 
     </div>
 
-    <div class="team">
+    <div class="teams-grid">
 
-        <h3>{{ match?.team2?.team_name }}</h3>
+        <div class="team-card">
 
-        @for(player of team2Players; track player.id){
+            <h2>
 
-        <label>
+                {{ match?.team1?.team_name }}
 
-            <input type="checkbox" [checked]="selectedPlayers.includes(player.id)"
-                (change)="togglePlayer(player.id,$event)">
-            {{ player.player_name }}
+            </h2>
 
-        </label>
+            <div class="players-list">
 
-        <br>
+                @for(player of team1Players; track player.id){
 
-        }
+                <label class="player-item">
+
+                    <input
+                        type="checkbox"
+                        [checked]="selectedPlayers.includes(player.id)"
+                        (change)="togglePlayer(player.id,$event)">
+
+                    <span>
+
+                        {{ player.player_name }}
+
+                    </span>
+
+                </label>
+
+                }
+
+            </div>
+
+        </div>
+
+        <div class="team-card">
+
+            <h2>
+
+                {{ match?.team2?.team_name }}
+
+            </h2>
+
+            <div class="players-list">
+
+                @for(player of team2Players; track player.id){
+
+                <label class="player-item">
+
+                    <input
+                        type="checkbox"
+                        [checked]="selectedPlayers.includes(player.id)"
+                        (change)="togglePlayer(player.id,$event)">
+
+                    <span>
+
+                        {{ player.player_name }}
+
+                    </span>
+
+                </label>
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="save-section">
+
+        <button
+            class="save-btn"
+            (click)="savePlayers()">
+
+            Save Playing XI
+
+        </button>
 
     </div>
 
 </div>
-
-<button (click)="savePlayers()">
-
-    Save Playing XI
-
-</button>

@@ -1,16 +1,34 @@
 <div class="tournaments-container">
 
+    <!-- ==========================
+         PAGE HEADER
+    =========================== -->
+
     <div class="page-header">
 
-        <h2>Tournaments</h2>
+        <div>
 
-        <button (click)="openCreateModal()">
+            <p class="page-subtitle">
+                Tournament Management
+            </p>
 
-            Add Tournament
+            <h1 class="page-title">
+                Tournaments
+            </h1>
+
+        </div>
+
+        <button
+            class="primary-btn"
+            (click)="openCreateModal()">
+
+            + Add Tournament
 
         </button>
 
     </div>
+
+    <!-- SUCCESS -->
 
     @if(successMessage){
 
@@ -22,11 +40,193 @@
 
     }
 
+    <!-- SEARCH -->
+
+    <div class="toolbar">
+
+        <input
+
+            class="search-box"
+
+            type="text"
+
+            placeholder="Search tournaments..."
+
+            [(ngModel)]="searchText">
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-card">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+
+                    <th>Start Date</th>
+
+                    <th>End Date</th>
+
+                    <th>Status</th>
+
+                    <th>Teams</th>
+
+                    <th width="260">
+
+                        Actions
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @for (tournament of paginatedTournaments; track tournament.id) {
+
+                <tr>
+
+                    <td>
+
+                        {{ tournament.name }}
+
+                    </td>
+
+                    <td>
+
+                        {{ tournament.start_date }}
+
+                    </td>
+
+                    <td>
+
+                        {{ tournament.end_date }}
+
+                    </td>
+
+                    <td>
+
+                        <span
+
+                            class="status"
+
+                            [class.live]="tournament.status=='Live'"
+
+                            [class.upcoming]="tournament.status=='Upcoming'"
+
+                            [class.completed]="tournament.status=='Completed'">
+
+                            {{ tournament.status }}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        {{ tournament.teams.length }}
+
+                    </td>
+
+                    <td class="actions">
+
+                        <button
+
+                            class="edit-btn"
+
+                            (click)="editTournament(tournament)">
+
+                            Edit
+
+                        </button>
+
+                        <button
+
+                            class="delete-btn"
+
+                            (click)="deleteTournament(tournament.id)">
+
+                            Delete
+
+                        </button>
+
+                        <button
+
+                            class="view-btn"
+
+                            (click)="viewTournament(tournament.id)">
+
+                            View
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- PAGINATION -->
+
+    <div class="pagination">
+
+        <button
+
+            class="page-btn"
+
+            (click)="previousPage()"
+
+            [disabled]="currentPage==1">
+
+            Previous
+
+        </button>
+
+        <span>
+
+            Page
+
+            {{ currentPage }}
+
+            of
+
+            {{ totalPages }}
+
+        </span>
+
+        <button
+
+            class="page-btn"
+
+            (click)="nextPage()"
+
+            [disabled]="currentPage==totalPages">
+
+            Next
+
+        </button>
+
+    </div>
+
+    <!-- MODAL -->
+
     @if(showCreateModal){
 
     <div class="modal-backdrop">
 
-        <div class="modal">
+        <div class="modal-card">
 
             <h2>
 
@@ -34,53 +234,145 @@
 
             </h2>
 
-            <form [formGroup]="tournamentForm" (ngSubmit)="isEditMode ? updateTournament() : addTournament()">
+            <form
 
-                <input type="text" placeholder="Tournament Name" formControlName="name">
+                [formGroup]="tournamentForm"
 
-                <input type="date" formControlName="start_date">
+                (ngSubmit)="isEditMode ? updateTournament() : addTournament()">
 
-                <input type="date" formControlName="end_date">
-
-                <select formControlName="status">
-
-                    <option value="Upcoming">Upcoming</option>
-
-                    <option value="Live">Live</option>
-
-                    <option value="Completed">Completed</option>
-
-                </select>
-
-                <h4>Select Teams</h4>
-
-                <div class="teams-list">
-
-                    @for(team of teams; track team.id){
+                <div class="form-group">
 
                     <label>
 
-                        <input type="checkbox" [value]="team.id" (change)="onTeamChange($event)">
-
-                        {{ team.team_name }}
+                        Tournament Name
 
                     </label>
 
-                    }
+                    <input
+
+                        type="text"
+
+                        formControlName="name">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+
+                        Start Date
+
+                    </label>
+
+                    <input
+
+                        type="date"
+
+                        formControlName="start_date">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+
+                        End Date
+
+                    </label>
+
+                    <input
+
+                        type="date"
+
+                        formControlName="end_date">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+
+                        Status
+
+                    </label>
+
+                    <select formControlName="status">
+
+                        <option value="Upcoming">
+
+                            Upcoming
+
+                        </option>
+
+                        <option value="Live">
+
+                            Live
+
+                        </option>
+
+                        <option value="Completed">
+
+                            Completed
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+
+                        Select Teams
+
+                    </label>
+
+                    <div class="teams-list">
+
+                        @for(team of teams; track team.id){
+
+                        <label class="team-item">
+
+                            <input
+
+                                type="checkbox"
+
+                                [value]="team.id"
+
+                                (change)="onTeamChange($event)">
+
+                            {{ team.team_name }}
+
+                        </label>
+
+                        }
+
+                    </div>
 
                 </div>
 
                 <div class="modal-buttons">
 
-                    <button type="button" (click)="closeCreateModal()">
+                    <button
+
+                        type="button"
+
+                        class="cancel-btn"
+
+                        (click)="closeCreateModal()">
 
                         Cancel
 
                     </button>
 
-                    <button type="submit">
+                    <button
 
-                        {{ isEditMode ? 'Update' : 'Save' }}
+                        class="save-btn"
+
+                        type="submit">
+
+                        {{ isEditMode ? 'Update Tournament' : 'Save Tournament' }}
 
                     </button>
 
@@ -93,95 +385,5 @@
     </div>
 
     }
-
-    <input type="text" placeholder="Search Tournament" [(ngModel)]="searchText">
-
-    <table>
-
-        <thead>
-
-            <tr>
-
-                <th>Name</th>
-
-                <th>Start Date</th>
-
-                <th>End Date</th>
-
-                <th>Status</th>
-
-                <th>Teams</th>
-
-                <th>Actions</th>
-
-            </tr>
-
-        </thead>
-
-        <tbody>
-
-            @for (tournament of paginatedTournaments; track tournament.id) {
-
-            <tr>
-
-                <td>{{ tournament.name }}</td>
-
-                <td>{{ tournament.start_date }}</td>
-
-                <td>{{ tournament.end_date }}</td>
-
-                <td>{{ tournament.status }}</td>
-
-                <td>{{ tournament.teams.length }}</td>
-
-                <td>
-
-                    <button (click)="editTournament(tournament)">
-                        Edit
-                    </button>
-
-                    <button (click)="deleteTournament(tournament.id)">
-
-                        Delete
-
-                    </button>
-
-                    <button (click)="viewTournament(tournament.id)">
-                        View
-                    </button>
-
-                </td>
-
-            </tr>
-
-            }
-
-        </tbody>
-
-    </table>
-
-    <div class="pagination">
-
-        <button (click)="previousPage()" [disabled]="currentPage == 1">
-
-            Previous
-
-        </button>
-
-        <span>
-
-            Page {{ currentPage }}
-            of
-            {{ totalPages }}
-
-        </span>
-
-        <button (click)="nextPage()" [disabled]="currentPage == totalPages">
-
-            Next
-
-        </button>
-
-    </div>
 
 </div>

@@ -1,77 +1,167 @@
 <div class="dashboard-container">
+  <!-- PAGE HEADER -->
 
-    <h1 class="dashboard-title">
+  <div class="page-header">
+    <div>
+      <p class="page-subtitle">Control Center</p>
 
-        Admin Dashboard
+      <h1 class="dashboard-title">Admin Dashboard</h1>
+    </div>
+  </div>
 
-    </h1>
+  <!-- STATS -->
 
-    <div class="dashboard-grid">
+  <div class="stats-grid">
+    <div class="stat-card" (click)="goToPage('users')">
+      <div class="stat-header">
+        <span>Total Users</span>
+        <span class="stat-icon">👤</span>
+      </div>
 
-        <div class="card">
+      <h2>{{ stats?.totalUsers }}</h2>
 
-            <h3>Total Users</h3>
-
-            <h1>{{ stats?.totalUsers }}</h1>
-
-        </div>
-
-        <div class="card">
-
-            <h3>Total Tournaments</h3>
-
-            <h1>{{ stats?.totalTournaments }}</h1>
-
-        </div>
-
-        <div class="card">
-
-            <h3>Total Teams</h3>
-
-            <h1>{{ stats?.totalTeams }}</h1>
-
-        </div>
-
-        <div class="card">
-
-            <h3>Total Players</h3>
-
-            <h1>{{ stats?.totalPlayers }}</h1>
-
-        </div>
-
-        <div class="card">
-
-            <h3>Total Matches</h3>
-
-            <h1>{{ stats?.totalMatches }}</h1>
-
-        </div>
-
-        <div class="card live">
-
-            <h3>Live Matches</h3>
-
-            <h1>{{ stats?.liveMatches }}</h1>
-
-        </div>
-
-        <div class="card upcoming">
-
-            <h3>Upcoming Matches</h3>
-
-            <h1>{{ stats?.upcomingMatches }}</h1>
-
-        </div>
-
-        <div class="card completed">
-
-            <h3>Completed Matches</h3>
-
-            <h1>{{ stats?.completedMatches }}</h1>
-
-        </div>
-
+      <small>Registered Users</small>
     </div>
 
+    <div
+      class="stat-card"
+      (click)="goToPage('tournaments')"
+    >
+      <div class="stat-header">
+        <span>Tournaments</span>
+        <span class="stat-icon">🏆</span>
+      </div>
+
+      <h2>{{ stats?.totalTournaments }}</h2>
+
+      <small>Live & Upcoming</small>
+    </div>
+
+    <div class="stat-card" (click)="goToPage('teams')">
+      <div class="stat-header">
+        <span>Teams</span>
+        <span class="stat-icon">👥</span>
+      </div>
+
+      <h2>{{ stats?.totalTeams }}</h2>
+
+      <small>Registered Teams</small>
+    </div>
+
+    <div class="stat-card" (click)="goToPage('players')">
+      <div class="stat-header">
+        <span>Players</span>
+        <span class="stat-icon">🏏</span>
+      </div>
+
+      <h2>{{ stats?.totalPlayers }}</h2>
+
+      <small>In Database</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-header">
+        <span>Matches</span>
+        <span class="stat-icon">📅</span>
+      </div>
+
+      <h2>{{ stats?.totalMatches }}</h2>
+
+      <small>Managed Matches</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-header">
+        <span>Live Matches</span>
+        <span class="stat-icon">🟢</span>
+      </div>
+
+      <h2>{{ stats?.liveMatches }}</h2>
+
+      <small>Currently Live</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-header">
+        <span>Upcoming</span>
+        <span class="stat-icon">🕒</span>
+      </div>
+
+      <h2>{{ stats?.upcomingMatches }}</h2>
+
+      <small>Scheduled</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-header">
+        <span>Completed</span>
+        <span class="stat-icon">✅</span>
+      </div>
+
+      <h2>{{ stats?.completedMatches }}</h2>
+
+      <small>Finished Matches</small>
+    </div>
+  </div>
+
+  <!-- LIVE MATCHES -->
+
+  <div class="match-section">
+    <div class="section-header">
+      <h2>🟢 Live Matches</h2>
+    </div>
+
+    @if (liveMatches.length) {
+      @for (match of liveMatches; track match.id) {
+        <div class="match-card">
+          <div class="match-top">
+            <h3>
+              {{ match.team1.team_name }}
+
+              <span class="vs">VS</span>
+
+              {{ match.team2.team_name }}
+            </h3>
+
+            <span class="live-badge"> LIVE </span>
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="empty-state">No Live Matches</div>
+    }
+  </div>
+
+  <!-- UPCOMING MATCHES -->
+
+  <div class="match-section">
+    <div class="section-header">
+      <h2>📅 Upcoming Matches</h2>
+    </div>
+
+    @if (upcomingMatches.length) {
+      @for (match of upcomingMatches; track match.id) {
+        <div class="match-card">
+          <div class="match-top">
+            <h3>
+              {{ match.team1.team_name }}
+
+              <span class="vs">VS</span>
+
+              {{ match.team2.team_name }}
+            </h3>
+          </div>
+
+          <p class="match-date">
+            {{
+              match.match_date
+                | date: 'dd MMM yyyy, hh:mm a'
+            }}
+          </p>
+        </div>
+      }
+    } @else {
+      <div class="empty-state">No Upcoming Matches</div>
+    }
+  </div>
 </div>

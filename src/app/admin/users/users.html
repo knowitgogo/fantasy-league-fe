@@ -1,92 +1,134 @@
 <div class="users-container">
 
+    <!-- ==========================
+         PAGE HEADER
+    =========================== -->
+
     <div class="page-header">
 
-        <h2>
+        <div>
 
-            Registered Users
+            <p class="page-subtitle">
 
-        </h2>
+                User Management
+
+            </p>
+
+            <h1 class="page-title">
+
+                Registered Users
+
+            </h1>
+
+        </div>
 
     </div>
 
-    <input type="text" placeholder="Search User" [(ngModel)]="searchText">
+    <!-- SEARCH -->
 
-    <table>
+    <div class="toolbar">
 
-        <thead>
+        <input
 
-            <tr>
+            class="search-box"
 
-                <th>ID</th>
+            type="text"
 
-                <th>Name</th>
+            placeholder="Search users..."
 
-                <th>Email</th>
+            [(ngModel)]="searchText">
 
-                <th>Wallet</th>
+    </div>
 
-                <th>Fantasy Points</th>
+    <!-- TABLE -->
 
-                <th>Joined</th>
+    <div class="table-card">
 
-            </tr>
+        <table>
 
-        </thead>
+            <thead>
 
-        <tbody>
+                <tr>
 
-            @for(user of paginatedUsers;track user.id){
+                    <th>ID</th>
 
-            <tr>
+                    <th>Name</th>
 
-                <td>
+                    <th>Email</th>
 
-                    {{user.id}}
+                    <th>Wallet</th>
 
-                </td>
+                    <th>Fantasy Points</th>
 
-                <td>
+                    <th>Joined</th>
 
-                    {{user.name}}
+                </tr>
 
-                </td>
+            </thead>
 
-                <td>
+            <tbody>
 
-                    {{user.email}}
+                @for(user of paginatedUsers; track user.id){
 
-                </td>
+                <tr>
 
-                <td>
+                    <td>
 
-                    ₹{{user.wallet_balance}}
+                        #{{ user.id }}
 
-                </td>
+                    </td>
 
-                <td>
+                    <td>
 
-                    {{user.fantasy_points}}
+                        {{ user.name }}
 
-                </td>
+                    </td>
 
-                <td>
+                    <td>
 
-                    {{user.created_at | date:'dd MMM yyyy'}}
+                        {{ user.email }}
 
-                </td>
+                    </td>
 
-            </tr>
+                    <td>
 
-            }
+                        ₹ {{ user.wallet_balance }}
 
-        </tbody>
+                    </td>
 
-    </table>
+                    <td>
+
+                        {{ user.fantasy_points }}
+
+                    </td>
+
+                    <td>
+
+                        {{ user.created_at | date:'dd MMM yyyy' }}
+
+                    </td>
+
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- PAGINATION -->
 
     <div class="pagination">
 
-        <button (click)="previousPage()" [disabled]="currentPage==1">
+        <button
+
+            class="page-btn"
+
+            (click)="previousPage()"
+
+            [disabled]="currentPage==1">
 
             Previous
 
@@ -94,15 +136,23 @@
 
         <span>
 
-            Page {{currentPage}}
+            Page
+
+            {{ currentPage }}
 
             of
 
-            {{totalPages}}
+            {{ totalPages }}
 
         </span>
 
-        <button (click)="nextPage()" [disabled]="currentPage==totalPages">
+        <button
+
+            class="page-btn"
+
+            (click)="nextPage()"
+
+            [disabled]="currentPage==totalPages">
 
             Next
 

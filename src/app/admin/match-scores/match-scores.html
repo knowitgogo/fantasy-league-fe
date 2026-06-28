@@ -1,57 +1,63 @@
-<h2>
+<div class="scores-container">
+  <!-- ==========================
+         PAGE HEADER
+    =========================== -->
 
-    {{ match?.team1?.team_name }}
+  <div class="page-header">
+    <div>
+      <p class="page-subtitle">Match Score Management</p>
 
-    vs
+      <h1 class="page-title">
+        {{ match?.team1?.team_name }}
 
-    {{ match?.team2?.team_name }}
+        VS
 
-</h2>
+        {{ match?.team2?.team_name }}
+      </h1>
+    </div>
+  </div>
 
-<table>
+  <!-- ==========================
+         SCORES TABLE
+    =========================== -->
 
-    <thead>
-
+  <div class="table-card">
+    <table>
+      <thead>
         <tr>
+          <th>Player</th>
 
-            <th>Player</th>
-
-            <th>Current Score</th>
-
+          <th width="220">Fantasy Score</th>
         </tr>
+      </thead>
 
-    </thead>
-
-    <tbody>
-
-        @for(player of players; track player.player.id){
-
-        <tr>
-
+      <tbody>
+        @for (player of players; track player.player.id) {
+          <tr>
             <td>
-
-                {{ player.player.player_name }}
-
+              {{ player.player.player_name }}
             </td>
 
             <td>
-
-                <input
-                    type="number"
-                    [(ngModel)]="scores[player.player.id]">
-
+              <input
+                class="score-input"
+                type="number"
+                [(ngModel)]="scores[player.player.id]"
+              />
             </td>
-
-        </tr>
-
+          </tr>
         }
+      </tbody>
+    </table>
+  </div>
 
-    </tbody>
+  <!-- ==========================
+         SAVE BUTTON
+    =========================== -->
 
-</table>
-
-<button (click)="saveScores()">
-
-    Save Scores
-
-</button>
+  <div class="save-section">
+    <button class="save-btn" (click)="saveScores()">
+      Save Scores
+    </button>
+  </div>
+</div>

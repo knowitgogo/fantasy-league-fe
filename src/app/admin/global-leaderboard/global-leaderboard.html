@@ -1,39 +1,95 @@
-<h2>Global Leaderboard</h2>
+<div class="leaderboard-container">
 
-<table>
+    <!-- ==========================
+         PAGE HEADER
+    =========================== -->
 
-    <thead>
+    <div class="page-header">
 
-        <tr>
+        <div>
 
-            <th>Rank</th>
+            <p class="page-subtitle">
 
-            <th>User</th>
+                Rankings
 
-            <th>Fantasy Points</th>
-            <th>Wallet Balance</th>
+            </p>
 
-        </tr>
+            <h1 class="page-title">
 
-    </thead>
+                Global Leaderboard
 
-    <tbody>
+            </h1>
 
-        @for(user of users; track user.id){
+        </div>
 
-        <tr>
+    </div>
 
-            <td>#{{ user.rank }}</td>
+    <!-- ==========================
+         LEADERBOARD TABLE
+    =========================== -->
 
-            <td>{{ user.name }}</td>
+    <div class="table-card">
 
-            <td>{{ user.fantasy_points }}</td>
-            <td>{{ user.wallet_balance }}</td>
+        <table>
 
-        </tr>
+            <thead>
 
-        }
+                <tr>
 
-    </tbody>
+                    <th>Rank</th>
 
-</table>
+                    <th>User</th>
+
+                    <th>Fantasy Points</th>
+
+                    <th>Wallet Balance</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @for(user of users; track user.id){
+
+                <tr>
+
+                    <td>
+
+                        <span class="rank-badge">
+
+                            #{{ user.rank }}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        {{ user.name }}
+
+                    </td>
+
+                    <td>
+
+                        {{ user.fantasy_points }}
+
+                    </td>
+
+                    <td>
+
+                        ₹ {{ user.wallet_balance }}
+
+                    </td>
+
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

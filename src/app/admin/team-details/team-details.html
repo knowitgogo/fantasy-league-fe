@@ -1,77 +1,119 @@
 <div class="team-details">
 
-    <h2>
+    <!-- ==========================
+         PAGE HEADER
+    =========================== -->
 
-        {{ team?.team_name }}
+    <div class="page-header">
 
-    </h2>
+        <div>
 
-    <p>
+            <p class="page-subtitle">
 
-        Total Players :
+                Team Details
 
-        {{ team?.players?.length }}
+            </p>
 
-    </p>
+            <h1 class="page-title">
 
-    <table>
+                {{ team?.team_name }}
 
-        <thead>
+            </h1>
 
-            <tr>
+        </div>
 
-                <th>Player</th>
+        <button
+            class="back-btn"
+            (click)="goBack()">
 
-                <th>Country</th>
+            ← Back
 
-                <th>Age</th>
+        </button>
 
-                <th>Price</th>
+    </div>
 
-            </tr>
+    <!-- ==========================
+         TEAM INFO
+    =========================== -->
 
-        </thead>
+    <div class="info-card">
 
-        <tbody>
+        <div class="info-item">
 
-            @for(player of team?.players; track player.id){
+            <span>Total Players</span>
 
-            <tr>
+            <strong>
 
-                <td>
+                {{ team?.players?.length }}
 
-                    {{ player.player_name }}
+            </strong>
 
-                </td>
+        </div>
 
-                <td>
+    </div>
 
-                    {{ player.country }}
+    <!-- ==========================
+         PLAYERS TABLE
+    =========================== -->
 
-                </td>
+    <div class="table-card">
 
-                <td>
+        <table>
 
-                    {{ player.age }}
+            <thead>
 
-                </td>
+                <tr>
 
-                <td>
+                    <th>Player</th>
 
-                    {{ player.player_price }}
+                    <th>Country</th>
 
-                </td>
+                    <th>Age</th>
 
-            </tr>
+                    <th>Price</th>
 
-            }
+                </tr>
 
-        </tbody>
+            </thead>
 
-    </table>
+            <tbody>
 
-    <button (click)="goBack()">
-        Back
-    </button>
+                @for(player of team?.players; track player.id){
+
+                <tr>
+
+                    <td>
+
+                        {{ player.player_name }}
+
+                    </td>
+
+                    <td>
+
+                        {{ player.country }}
+
+                    </td>
+
+                    <td>
+
+                        {{ player.age }}
+
+                    </td>
+
+                    <td>
+
+                        ₹ {{ player.player_price }}
+
+                    </td>
+
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 </div>

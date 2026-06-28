@@ -8,6 +8,7 @@ import {
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../services/auth';
+import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'app-login',
@@ -19,6 +20,7 @@ export class LoginComponent {
   constructor(
     private router: Router,
     private authService: AuthService,
+    private cdr: ChangeDetectorRef
   ) {}
   // loginData = {
   //   email: '',
@@ -54,18 +56,18 @@ export class LoginComponent {
     if (this.loginForm.invalid) {
       return;
     }
-    if (this.loginForm.invalid) {
-      return;
-    }
+    this.loading = true;
     const email = this.loginForm.value.email ?? '';
     const password = this.loginForm.value.password ?? '';
 
     //using authentication service instead of directly render dashboard to validate credentials
     //this.authService.login(this.loginData.email, this.loginData.password)
+
     this.authService.login(email, password).subscribe({
       next: (response) => {
-        console.log(response);
-
+        this.loading = false;
+        // console.log(response);
+        this.cdr.detectChanges();
         if (response.user.role === 'admin') {
           this.router.navigate(['/admin/dashboard']);
         } else {
@@ -74,7 +76,10 @@ export class LoginComponent {
       },
 
       error: (error) => {
+        this.loading = false;
+
         this.errorMessage = 'Invalid Email or Password';
+        this.cdr.detectChanges();
       },
     });
   }
