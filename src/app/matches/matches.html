@@ -4,23 +4,58 @@
   <h1>Matches</h1>
 
   @for (match of matches; track match.id) {
-    <div class="match-card">
+  <div class="match-card">
+    <div class="match-header">
+
       <h2>
         {{ match.team1.team_name }}
-        vs
+        <span class="vs">VS</span>
         {{ match.team2.team_name }}
       </h2>
 
-      <p class="status">Status: {{ match.status }}</p>
+      <span class="status-badge" [class.upcoming]="match.status==='Upcoming'" [class.live]="match.status==='Live'"
+        [class.completed]="match.status==='Completed'">
 
-      <p class="date">Match Date: {{ match.match_date }}</p>
+        {{ match.status }}
 
-      <button (click)="createTeam(match.id)">
-        Create Fantasy Team
-      </button>
+      </span>
+
     </div>
+
+    <p class="date">
+
+      📅 {{ match.match_date }}
+
+    </p>
+
+    @if (match.status === 'Upcoming') {
+
+    <button class="create-team-btn" (click)="createTeam(match.id)">
+
+      Create Team
+
+    </button>
+
+    } @else if (match.status === 'Live') {
+
+    <button class="live-btn" disabled>
+
+      Match Live
+
+    </button>
+
+    } @else {
+
+    <button class="closed-btn" disabled>
+
+      Completed
+
+    </button>
+
+    }
+  </div>
   }
   @if (matches.length === 0) {
-    <div class="empty-state">No Matches Found</div>
+  <div class="empty-state">No Matches Found</div>
   }
 </div>

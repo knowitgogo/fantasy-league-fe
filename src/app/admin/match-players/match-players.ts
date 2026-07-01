@@ -36,6 +36,7 @@ export class AdminMatchPlayersComponent {
         this.team2Players = response.team2Players;
 
         this.selectedPlayers = response.selectedPlayers;
+        this.restoreDraft();
         this.cdr.detectChanges();
       });
   }
@@ -47,6 +48,7 @@ export class AdminMatchPlayersComponent {
         (id) => id !== playerId,
       );
     }
+    this.saveDraft();
   }
   savePlayers() {
     if (this.selectedPlayers.length != 22) {
@@ -60,8 +62,56 @@ export class AdminMatchPlayersComponent {
       .subscribe({
         next: (response: any) => {
           alert(response.message);
+          this.clearDraft();
           this.cdr.detectChanges();
         },
       });
+      
   }
+
+  //rehydration
+  saveDraft() {
+
+  localStorage.setItem(
+
+    `playingXI_${this.matchId}`,
+
+    JSON.stringify(this.selectedPlayers)
+
+  );
+
+}
+loadDraft() {
+
+  const draft = localStorage.getItem(
+
+    `playingXI_${this.matchId}`
+
+  );
+
+  return draft ? JSON.parse(draft) : null;
+
+}
+restoreDraft() {
+
+  const draft = this.loadDraft();
+
+  if (!draft) {
+
+    return;
+
+  }
+
+  this.selectedPlayers = draft;
+
+}
+clearDraft() {
+
+  localStorage.removeItem(
+
+    `playingXI_${this.matchId}`
+
+  );
+
+}
 }

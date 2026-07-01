@@ -33,6 +33,8 @@ export class AdminPlayersComponent implements OnInit {
   itemsPerPage = 10;
   successMessage = '';
 
+  errorMessage = '';
+
   constructor(
     private playerService: PlayerService,
     private cdr: ChangeDetectorRef,
@@ -40,6 +42,11 @@ export class AdminPlayersComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadPlayers();
+    this.restoreDraft();
+
+    this.playerForm.valueChanges.subscribe(() => {
+      this.saveDraft();
+    });
   }
 
   loadPlayers() {
@@ -67,6 +74,7 @@ export class AdminPlayersComponent implements OnInit {
   });
   openCreateModal() {
     this.showCreateModal = true;
+    this.saveDraft();
   }
 
   closeCreateModal() {
@@ -77,6 +85,7 @@ export class AdminPlayersComponent implements OnInit {
     this.editingPlayerId = 0;
 
     this.playerForm.reset();
+    this.clearDraft();
   }
   addPlayer() {
     if (this.playerForm.invalid) {
@@ -92,12 +101,17 @@ export class AdminPlayersComponent implements OnInit {
             this.successMessage = '';
           }, 3000);
           this.loadPlayers();
-
+          this.clearDraft();
           this.closeCreateModal();
         },
 
         error: (err) => {
-          console.log(err);
+          this.errorMessage =
+            err.error?.message || 'Unable to add player';
+
+          setTimeout(() => {
+            this.errorMessage = '';
+          }, 3000);
         },
       });
   }
@@ -161,6 +175,7 @@ export class AdminPlayersComponent implements OnInit {
     });
 
     this.showCreateModal = true;
+    this.saveDraft();
   }
   updatePlayer() {
     if (this.playerForm.invalid) {
@@ -174,11 +189,27 @@ export class AdminPlayersComponent implements OnInit {
       )
       .subscribe({
         next: () => {
+          this.successMessage =
+            'Player Updated Successfully';
+
+          this.clearDraft();
+
           this.loadPlayers();
 
           this.closeCreateModal();
 
-          this.isEditMode = false;
+          setTimeout(() => {
+            this.successMessage = '';
+          }, 3000);
+        },
+
+        error: (err) => {
+          this.errorMessage =
+            err.error?.message || 'Unable to update player';
+
+          setTimeout(() => {
+            this.errorMessage = '';
+          }, 3000);
         },
       });
   }
@@ -201,8 +232,55 @@ export class AdminPlayersComponent implements OnInit {
       },
 
       error: (error) => {
-        console.log(error);
+        this.errorMessage =
+          error.error?.message || 'Unable to delete player';
+
+        setTimeout(() => {
+          this.errorMessage = '';
+        }, 3000);
       },
     });
+  }
+
+  //rehydration
+  loadDraft() {
+    const draft = localStorage.getItem('playerFormDraft');
+
+    return draft ? JSON.parse(draft) : null;
+  }
+  restoreDraft() {
+    const draft = this.loadDraft();
+
+    if (!draft) {
+      return;
+    }
+
+    this.playerForm.patchValue(draft.form);
+
+    this.showCreateModal = draft.showCreateModal;
+
+    this.isEditMode = draft.isEditMode;
+
+    this.editingPlayerId = draft.editingPlayerId;
+  }
+  saveDraft() {
+    const draft = {
+      form: this.playerForm.value,
+
+      showCreateModal: this.showCreateModal,
+
+      isEditMode: this.isEditMode,
+
+      editingPlayerId: this.editingPlayerId,
+    };
+
+    localStorage.setItem(
+      'playerFormDraft',
+
+      JSON.stringify(draft),
+    );
+  }
+  clearDraft() {
+    localStorage.removeItem('playerFormDraft');
   }
 }

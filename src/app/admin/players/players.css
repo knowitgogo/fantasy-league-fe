@@ -85,7 +85,7 @@
 
 .success-message {
 
-    background: rgba(34,197,94,.15);
+    background: rgba(34, 197, 94, .15);
 
     border: 1px solid #22c55e;
 
@@ -314,7 +314,7 @@ tbody tr:last-child td {
 
     inset: 0;
 
-    background: rgba(0,0,0,.75);
+    background: rgba(0, 0, 0, .75);
 
     display: flex;
 
@@ -458,56 +458,65 @@ tbody tr:last-child td {
    RESPONSIVE
 ========================================== */
 
-@media (max-width:900px){
+@media (max-width:900px) {
 
-.page-header{
+    .page-header {
 
-flex-direction:column;
+        flex-direction: column;
 
-align-items:flex-start;
+        align-items: flex-start;
 
-gap:18px;
+        gap: 18px;
 
-}
+    }
 
-.search-box{
+    .search-box {
 
-width:100%;
+        width: 100%;
 
-}
+    }
 
-.actions{
+    .actions {
 
-flex-direction:column;
+        flex-direction: column;
 
-}
-
-}
-
-@media (max-width:700px){
-
-.table-card{
-
-overflow-x:auto;
+    }
 
 }
 
-table{
+@media (max-width:700px) {
 
-min-width:700px;
+    .table-card {
+
+        overflow-x: auto;
+
+    }
+
+    table {
+
+        min-width: 700px;
+
+    }
+
+    .page-title {
+
+        font-size: 28px;
+
+    }
+
+    .modal-card {
+
+        padding: 20px;
+
+    }
 
 }
 
-.page-title{
-
-font-size:28px;
-
-}
-
-.modal-card{
-
-padding:20px;
-
-}
-
+.error-message {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid #ef4444;
+    color: #f87171;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
 }

@@ -1,171 +1,267 @@
-/* =========================
-   NAVBAR
-========================= */
+/*==========================
+NAVBAR
+==========================*/
 
 .navbar {
-  height: 70px;
+
+  position: sticky;
+
+  top: 0;
+
+  z-index: 1000;
+
+  height: 72px;
+
+  background: white;
 
   display: flex;
-  justify-content: space-between;
+
   align-items: center;
 
-  padding: 0 24px;
+  justify-content: space-between;
 
-  background: #ffffff;
+  padding: 0 30px;
 
   border-bottom: 1px solid #e5e7eb;
 
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .05);
+
 }
 
-/* =========================
-   GLOBAL LINKS
-========================= */
-
-a {
-  text-decoration: none;
-}
-
-/* =========================
-   LOGO
-========================= */
+/*==========================
+LOGO
+==========================*/
 
 .logo a {
-  color: #2563eb;
 
-  font-size: 22px;
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  text-decoration: none;
+
+}
+
+.logo-icon {
+
+  width: 42px;
+
+  height: 42px;
+
+  border-radius: 12px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+
+  color: white;
+
+  font-size: 20px;
+
+}
+
+.logo-text {
+
+  font-size: 24px;
+
   font-weight: 700;
 
-  letter-spacing: 0.3px;
+  color: #111827;
+
 }
 
-/* =========================
-   MENU
-========================= */
+/*==========================
+MENU
+==========================*/
 
 .menu {
+
   display: flex;
-  align-items: center;
-  gap: 10px;
+
+  gap: 8px;
+
 }
 
-/* =========================
-   NAV LINKS
-========================= */
-
 .menu a {
+
+  text-decoration: none;
+
   color: #4b5563;
 
   font-size: 15px;
-  font-weight: 500;
 
-  padding: 9px 14px;
+  font-weight: 600;
 
-  border-radius: 8px;
+  padding: 10px 18px;
 
-  transition: 0.2s ease;
+  border-radius: 10px;
+
+  transition: .25s;
+
 }
 
 .menu a:hover {
-  background: #f3f4f6;
-  color: #111827;
-}
 
-/* =========================
-   STATS
-========================= */
-
-.navbar-stats {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  margin-right: 10px;
-}
-
-.stat-item {
   background: #eff6ff;
 
   color: #2563eb;
 
-  padding: 8px 12px;
-
-  border-radius: 8px;
-
-  font-size: 14px;
-  font-weight: 600;
-
-  white-space: nowrap;
 }
 
-/* =========================
-   LOGOUT BUTTON
-========================= */
+.menu a.router-link-active {
 
-.menu button {
+  background: #2563eb;
+
+  color: white;
+
+}
+
+/*==========================
+RIGHT
+==========================*/
+
+.right-section {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+}
+
+/*==========================
+INFO CARD
+==========================*/
+
+.info-card {
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  background: #f8fafc;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 12px;
+
+  padding: 8px 14px;
+
+  min-width: 95px;
+
+}
+
+.label {
+
+  font-size: 11px;
+
+  color: #6b7280;
+
+}
+
+.value {
+
+  margin-top: 3px;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  color: #111827;
+
+}
+
+.points {
+
+  border-left: 4px solid #2563eb;
+
+}
+
+.wallet {
+
+  border-left: 4px solid #16a34a;
+
+}
+
+/*==========================
+LOGOUT
+==========================*/
+
+.logout-btn {
+
   border: none;
 
   background: #ef4444;
+
   color: white;
 
-  padding: 10px 16px;
+  padding: 11px 18px;
 
-  border-radius: 8px;
+  border-radius: 10px;
+
+  font-size: 14px;
+
+  font-weight: 600;
 
   cursor: pointer;
 
-  font-size: 14px;
-  font-weight: 600;
+  transition: .25s;
 
-  transition: 0.2s ease;
 }
 
-.menu button:hover {
+.logout-btn:hover {
+
   background: #dc2626;
+
+  transform: translateY(-2px);
+
 }
 
-/* =========================
-   MOBILE
-========================= */
+/*==========================
+RESPONSIVE
+==========================*/
 
-@media (max-width: 992px) {
-  .navbar {
-    height: auto;
-
-    flex-direction: column;
-
-    gap: 15px;
-
-    padding: 15px;
-  }
+@media(max-width:1200px) {
 
   .menu {
-    flex-wrap: wrap;
-    justify-content: center;
+
+    display: none;
+
   }
 
-  .navbar-stats {
-    width: 100%;
-    justify-content: center;
-    margin-right: 0;
-  }
 }
 
-@media (max-width: 768px) {
+@media(max-width:768px) {
 
-  .logo a {
+  .navbar {
+
+    padding: 0 16px;
+
+    height: auto;
+
+    min-height: 72px;
+
+  }
+
+  .logo-text {
+
     font-size: 20px;
+
   }
 
-  .menu a,
-  .menu button {
-    font-size: 14px;
+  .info-card {
+
+    display: none;
+
   }
 
-  .stat-item {
-    font-size: 13px;
-    padding: 6px 10px;
-  }
 }

@@ -32,7 +32,7 @@ export class Register {
   });
 
   errorMessage = '';
-
+  successMessage = '';
   constructor(
     private router: Router,
     private authService: AuthService,
@@ -67,10 +67,11 @@ export class Register {
     this.authService
       .register(name, email, password)
       .subscribe({
-        next: (response) => {
-          alert('Registration Successful');
-
-          this.router.navigate(['/login']);
+        next: (response:any) => {
+          this.successMessage = response.message;
+          setTimeout(() => {
+            this.router.navigate(['/login']);
+          }, 2000);
         },
 
         error: (error) => {

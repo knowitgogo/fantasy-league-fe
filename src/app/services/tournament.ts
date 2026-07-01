@@ -7,7 +7,7 @@ import { Tournament } from '../models/tournament';
 })
 export class TournamentService {
   constructor(private http: HttpClient) {}
-
+  //user
   getTournaments() {
     return this.http.get<Tournament>(
       'http://127.0.0.1:8000/api/tournaments-data',

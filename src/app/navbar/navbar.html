@@ -1,31 +1,77 @@
 <nav class="navbar">
+
   <div class="logo">
-    <a routerLink="/dashboard"> Fantasy League </a>
+
+    <a routerLink="/dashboard">
+
+      <span class="logo-icon">🏆</span>
+
+      <span class="logo-text">Fantasy League</span>
+
+    </a>
+
   </div>
 
   <div class="menu">
-    @if (profile) {
-    <div class="navbar-stats">
-      <div class="stat-item">
-        🏆 {{ profile.fantasy_points }}
-      </div>
 
-      <div class="stat-item">
-        💰 ₹{{ profile.wallet_balance }}
-      </div>
+    <a routerLink="/dashboard">
+      Dashboard
+    </a>
+
+    <a routerLink="/tournaments">
+      Tournaments
+    </a>
+
+    <a routerLink="/my-teams">
+      My Teams
+    </a>
+
+    <a routerLink="/leaderboard">
+      Leaderboard
+    </a>
+
+    <a routerLink="/profile">
+      Profile
+    </a>
+
+  </div>
+
+  <div class="right-section">
+
+    @if(profile){
+
+    <div class="info-card points">
+
+      <span class="label">Points</span>
+
+      <span class="value">
+
+        🏆 {{ profile.fantasy_points }}
+
+      </span>
+
     </div>
+
+    <div class="info-card wallet">
+
+      <span class="label">Wallet</span>
+
+      <span class="value">
+
+        ₹{{ profile.wallet_balance }}
+
+      </span>
+
+    </div>
+
     }
 
-    <a routerLink="/dashboard"> Dashboard </a>
+    <button class="logout-btn" (click)="logout()">
 
-    <a routerLink="/tournaments"> Tournaments </a>
+      Logout
 
-    <a routerLink="/my-teams"> My Teams </a>
+    </button>
 
-    <a routerLink="/leaderboard"> Leaderboard </a>
-
-    <a routerLink="/profile"> Profile </a>
-
-    <button (click)="logout()">Logout</button>
   </div>
+
 </nav>

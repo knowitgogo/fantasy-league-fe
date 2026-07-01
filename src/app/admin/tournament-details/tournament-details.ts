@@ -25,16 +25,30 @@ export class AdminTournamentDetailsComponent {
   ) {}
   tournamentId = 0;
   tournament: any;
+  validationMessage = '';
+  successMessage = '';
+  errorMessage = '';
   ngOnInit() {
     this.tournamentId = +this.route.snapshot.params['id'];
 
+    this.loadTournament();
+    this.matchForm.valueChanges.subscribe(() => {
+      this.saveDraft();
+    });
+  }
+
+  loadTournament() {
     this.tournamentService
       .getTournament(this.tournamentId)
       .subscribe((response: any) => {
         this.tournament = response;
+
+        this.restoreDraft();
+
         this.cdr.detectChanges();
       });
   }
+
   matchForm = new FormGroup({
     team1_id: new FormControl(''),
 
@@ -42,24 +56,43 @@ export class AdminTournamentDetailsComponent {
 
     match_date: new FormControl(''),
 
-    status: new FormControl('Upcoming'),
+    // status: new FormControl('Upcoming'),
   });
   createMatch() {
+    this.validationMessage = '';
     this.tournamentService
       .createMatch(this.tournamentId, this.matchForm.value)
       .subscribe({
         next: (response: any) => {
-          alert(response.message);
+          this.successMessage = response.message;
 
+          this.validationMessage = '';
+          this.clearDraft();
           this.matchForm.reset({
-            status: 'Upcoming',
-          });
+            team1_id: '',
 
-          this.ngOnInit();
+            team2_id: '',
+
+            match_date: '',
+          });
+          this.loadTournament();
+
+          setTimeout(() => {
+            this.successMessage = '';
+          }, 3000);
         },
 
         error: (error) => {
-          console.log(error);
+          this.validationMessage = '';
+
+          this.cdr.detectChanges();
+
+          this.validationMessage =
+            error.error?.errors?.team2_id?.[0] ??
+            error.error?.message ??
+            'Validation failed';
+
+          this.cdr.detectChanges();
         },
       });
   }
@@ -70,7 +103,7 @@ export class AdminTournamentDetailsComponent {
       next: (response: any) => {
         alert(response.message);
         this.cdr.detectChanges();
-        this.ngOnInit();
+        this.loadTournament();
       },
     });
   }
@@ -89,8 +122,9 @@ export class AdminTournamentDetailsComponent {
 
       match_date: match.match_date,
 
-      status: match.status,
+      // status: match.status,
     });
+    this.saveDraft();
   }
   updateMatch() {
     this.tournamentService
@@ -101,14 +135,18 @@ export class AdminTournamentDetailsComponent {
       .subscribe({
         next: (response: any) => {
           alert(response.message);
-
+          this.clearDraft();
           this.matchForm.reset({
-            status: 'Upcoming',
+            team1_id: '',
+
+            team2_id: '',
+
+            match_date: '',
           });
 
           this.isEditMode = false;
 
-          this.ngOnInit();
+          this.loadTournament();
         },
       });
   }
@@ -143,5 +181,47 @@ export class AdminTournamentDetailsComponent {
 
       'leaderboard',
     ]);
+  }
+
+  //rehydration
+  saveDraft() {
+    const draft = {
+      form: this.matchForm.value,
+
+      isEditMode: this.isEditMode,
+
+      selectedMatchId: this.selectedMatchId,
+    };
+
+    localStorage.setItem(
+      `matchDraft_${this.tournamentId}`,
+
+      JSON.stringify(draft),
+    );
+  }
+  loadDraft() {
+    const draft = localStorage.getItem(
+      `matchDraft_${this.tournamentId}`,
+    );
+
+    return draft ? JSON.parse(draft) : null;
+  }
+  restoreDraft() {
+    const draft = this.loadDraft();
+
+    if (!draft) {
+      return;
+    }
+
+    this.matchForm.patchValue(draft.form);
+
+    this.isEditMode = draft.isEditMode;
+
+    this.selectedMatchId = draft.selectedMatchId;
+  }
+  clearDraft() {
+    localStorage.removeItem(
+      `matchDraft_${this.tournamentId}`,
+    );
   }
 }

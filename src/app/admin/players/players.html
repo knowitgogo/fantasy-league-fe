@@ -22,9 +22,7 @@
 
         </div>
 
-        <button
-            class="primary-btn"
-            (click)="openCreateModal()">
+        <button class="primary-btn" (click)="openCreateModal()">
 
             + Add Player
 
@@ -43,21 +41,21 @@
     </div>
 
     }
+    @if(errorMessage){
+
+    <div class="error-message">
+
+        {{ errorMessage }}
+
+    </div>
+
+    }
 
     <!-- SEARCH -->
 
     <div class="toolbar">
 
-        <input
-
-            class="search-box"
-
-            type="text"
-
-            placeholder="Search players..."
-
-            [(ngModel)]="searchText"
-
+        <input class="search-box" type="text" placeholder="Search players..." [(ngModel)]="searchText"
             (ngModelChange)="onSearchChange()">
 
     </div>
@@ -120,21 +118,13 @@
 
                     <td class="actions">
 
-                        <button
-
-                            class="edit-btn"
-
-                            (click)="editPlayer(player)">
+                        <button class="edit-btn" (click)="editPlayer(player)">
 
                             Edit
 
                         </button>
 
-                        <button
-
-                            class="delete-btn"
-
-                            (click)="deletePlayer(player.id)">
+                        <button class="delete-btn" (click)="deletePlayer(player.id)">
 
                             Delete
 
@@ -154,13 +144,7 @@
 
     <div class="pagination">
 
-        <button
-
-            class="page-btn"
-
-            (click)="previousPage()"
-
-            [disabled]="currentPage===1">
+        <button class="page-btn" (click)="previousPage()" [disabled]="currentPage===1">
 
             Previous
 
@@ -178,13 +162,7 @@
 
         </span>
 
-        <button
-
-            class="page-btn"
-
-            (click)="nextPage()"
-
-            [disabled]="currentPage===totalPages">
+        <button class="page-btn" (click)="nextPage()" [disabled]="currentPage===totalPages">
 
             Next
 
@@ -210,11 +188,7 @@
 
         </h2>
 
-        <form
-
-            [formGroup]="playerForm"
-
-            (ngSubmit)="isEditMode ? updatePlayer() : addPlayer()">
+        <form [formGroup]="playerForm" (ngSubmit)="isEditMode ? updatePlayer() : addPlayer()">
 
             <div class="form-group">
 
@@ -224,11 +198,7 @@
 
                 </label>
 
-                <input
-
-                    type="text"
-
-                    formControlName="player_name">
+                <input type="text" formControlName="player_name">
 
             </div>
 
@@ -240,11 +210,7 @@
 
                 </label>
 
-                <input
-
-                    type="number"
-
-                    formControlName="player_price">
+                <input type="number" formControlName="player_price">
 
             </div>
 
@@ -256,11 +222,7 @@
 
                 </label>
 
-                <input
-
-                    type="number"
-
-                    formControlName="age">
+                <input type="number" formControlName="age">
 
             </div>
 
@@ -272,33 +234,19 @@
 
                 </label>
 
-                <input
-
-                    type="text"
-
-                    formControlName="country">
+                <input type="text" formControlName="country">
 
             </div>
 
             <div class="modal-buttons">
 
-                <button
-
-                    class="cancel-btn"
-
-                    type="button"
-
-                    (click)="closeCreateModal()">
+                <button class="cancel-btn" type="button" (click)="closeCreateModal()">
 
                     Cancel
 
                 </button>
 
-                <button
-
-                    class="save-btn"
-
-                    type="submit">
+                <button class="save-btn" type="submit">
 
                     {{ isEditMode ? 'Update Player' : 'Save Player' }}
 

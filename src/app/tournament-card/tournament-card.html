@@ -1,29 +1,41 @@
 <div class="tournament-card">
-  <div class="card-content">
-    <h2>
-      {{ name }}
-    </h2>
 
-    <p class="status">
-      Status:
+  <div class="status-badge">
 
-      <span>
-        {{ status }}
-      </span>
-    </p>
+    {{ status }}
 
-    <p class="date">
-      Start Date:
-      {{ startDate }}
-    </p>
+  </div>
 
-    <p class="date">
-      End Date:
-      {{ endDate }}
-    </p>
+  <h2>
+
+    {{ name }}
+
+  </h2>
+
+  <div class="dates">
+
+    <div>
+
+      <span>📅 Start</span>
+
+      <strong>{{ startDate }}</strong>
+
+    </div>
+
+    <div>
+
+      <span>🏁 End</span>
+
+      <strong>{{ endDate }}</strong>
+
+    </div>
+
   </div>
 
   <button class="view-btn" (click)="viewMatches()">
-    View Matches
+
+    View Matches →
+
   </button>
+
 </div>

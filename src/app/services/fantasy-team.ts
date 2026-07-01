@@ -58,7 +58,7 @@ export class FantasyTeamService {
 
   deleteTeamApi(id: number) {
     return this.http.delete(
-      `http://127.0.0.1:8000/api/delete-team-api/${id}`,
+      `http://127.0.0.1:8000/api/delete-fantasy-team-api/${id}`,
     );
   }
 
@@ -69,7 +69,7 @@ export class FantasyTeamService {
   }
   updateTeamApi(teamId: number, teamData: any) {
     return this.http.put(
-      `http://127.0.0.1:8000/api/update-team-api/${teamId}`,
+      `http://127.0.0.1:8000/api/update-fantasy-team-api/${teamId}`,
       teamData,
     );
   }

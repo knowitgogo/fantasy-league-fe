@@ -283,29 +283,126 @@ tbody tr:last-child td {
 /* ==========================================
    PLAYERS LIST
 ========================================== */
+/* ==========================================
+   PLAYERS LIST
+========================================== */
 
 .players-list {
+
     background: #1e293b;
+
     border: 1px solid #334155;
-    border-radius: 10px;
+
+    border-radius: 12px;
+
     padding: 15px;
 
     display: grid;
-    grid-template-columns: repeat(2,1fr);
+
+    grid-template-columns: repeat(2, 1fr);
+
     gap: 12px;
 
-    max-height: 240px;
+    max-height: 340px;
+
     overflow-y: auto;
+
+    overflow-x: hidden;
 }
+
+/* Scrollbar */
+
+.players-list::-webkit-scrollbar {
+
+    width: 8px;
+
+}
+
+.players-list::-webkit-scrollbar-thumb {
+
+    background: #6366f1;
+
+    border-radius: 20px;
+
+}
+
+.players-list::-webkit-scrollbar-track {
+
+    background: #111827;
+
+}
+
+/* Player Row */
 
 .player-item {
+
     display: flex;
+
     align-items: center;
-    gap: 10px;
-    color: white;
-    font-size: 14px;
+
+    gap: 14px;
+
+    padding: 12px 14px;
+
+    background: #111827;
+
+    border: 1px solid #334155;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: .25s;
+
+    user-select: none;
+
 }
 
+.player-item:hover {
+
+    background: #273449;
+
+    border-color: #6366f1;
+
+}
+
+.player-item.selected {
+
+    background: rgba(79,70,229,.20);
+
+    border-color: #6366f1;
+
+}
+
+/* Bigger Checkbox */
+
+.player-item input[type="checkbox"] {
+
+    width: 20px;
+
+    height: 20px;
+
+    cursor: pointer;
+
+    accent-color: #6366f1;
+
+    flex-shrink: 0;
+
+}
+
+/* Player Name */
+
+.player-name {
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    word-break: break-word;
+
+}
 /* ==========================================
    MODAL BUTTONS
 ========================================== */
@@ -358,9 +455,12 @@ tbody tr:last-child td {
 .search-box{
     width:100%;
 }
-
 .players-list{
+
     grid-template-columns:1fr;
+
+    max-height:300px;
+
 }
 
 .actions{
@@ -387,4 +487,12 @@ table{
     padding:20px;
 }
 
+}
+.error-message {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid #ef4444;
+    color: #f87171;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
 }

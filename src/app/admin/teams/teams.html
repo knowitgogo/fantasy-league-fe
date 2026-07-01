@@ -22,9 +22,7 @@
 
         </div>
 
-        <button
-            class="primary-btn"
-            (click)="openCreateModal()">
+        <button class="primary-btn" (click)="openCreateModal()">
 
             + Add Team
 
@@ -43,6 +41,15 @@
         {{ successMessage }}
 
     </div>
+    @if(errorMessage){
+
+    <div class="error-message">
+
+        {{ errorMessage }}
+
+    </div>
+
+    }
 
     }
 
@@ -52,15 +59,7 @@
 
     <div class="toolbar">
 
-        <input
-
-            class="search-box"
-
-            type="text"
-
-            placeholder="Search teams..."
-
-            [(ngModel)]="searchText">
+        <input class="search-box" type="text" placeholder="Search teams..." [(ngModel)]="searchText">
 
     </div>
 
@@ -98,11 +97,7 @@
 
                     <td>
 
-                        <a
-
-                            class="team-link"
-
-                            (click)="viewTeam(team.id)">
+                        <a class="team-link" (click)="viewTeam(team.id)">
 
                             {{ team.team_name }}
 
@@ -118,21 +113,13 @@
 
                     <td class="actions">
 
-                        <button
-
-                            class="edit-btn"
-
-                            (click)="editTeam(team)">
+                        <button class="edit-btn" (click)="editTeam(team)">
 
                             Edit
 
                         </button>
 
-                        <button
-
-                            class="delete-btn"
-
-                            (click)="deleteTeam(team.id)">
+                        <button class="delete-btn" (click)="deleteTeam(team.id)">
 
                             Delete
 
@@ -156,13 +143,7 @@
 
     <div class="pagination">
 
-        <button
-
-            class="page-btn"
-
-            (click)="previousPage()"
-
-            [disabled]="currentPage==1">
+        <button class="page-btn" (click)="previousPage()" [disabled]="currentPage==1">
 
             Previous
 
@@ -180,13 +161,7 @@
 
         </span>
 
-        <button
-
-            class="page-btn"
-
-            (click)="nextPage()"
-
-            [disabled]="currentPage==totalPages">
+        <button class="page-btn" (click)="nextPage()" [disabled]="currentPage==totalPages">
 
             Next
 
@@ -212,11 +187,7 @@
 
         </h2>
 
-        <form
-
-            [formGroup]="teamForm"
-
-            (ngSubmit)="isEditMode ? updateTeam() : addTeam()">
+        <form [formGroup]="teamForm" (ngSubmit)="isEditMode ? updateTeam() : addTeam()">
 
             <div class="form-group">
 
@@ -226,11 +197,7 @@
 
                 </label>
 
-                <input
-
-                    type="text"
-
-                    formControlName="name">
+                <input type="text" formControlName="name">
 
             </div>
 
@@ -246,19 +213,16 @@
 
                     @for(player of players; track player.id){
 
-                    <label class="player-item">
+                    <label class="player-item" [class.selected]="teamForm.value.players?.includes(player.id)">
 
-                        <input
+                        <input type="checkbox" [value]="player.id"
+                            [checked]="teamForm.value.players?.includes(player.id)" (change)="onPlayerChange($event)">
 
-                            type="checkbox"
+                        <span class="player-name">
 
-                            [value]="player.id"
+                            {{ player.player_name }}
 
-                            [checked]="teamForm.value.players?.includes(player.id)"
-
-                            (change)="onPlayerChange($event)">
-
-                        {{ player.player_name }}
+                        </span>
 
                     </label>
 
@@ -270,23 +234,13 @@
 
             <div class="modal-buttons">
 
-                <button
-
-                    class="cancel-btn"
-
-                    type="button"
-
-                    (click)="closeCreateModal()">
+                <button class="cancel-btn" type="button" (click)="closeCreateModal()">
 
                     Cancel
 
                 </button>
 
-                <button
-
-                    class="save-btn"
-
-                    type="submit">
+                <button class="save-btn" type="submit">
 
                     {{ isEditMode ? 'Update Team' : 'Save Team' }}
 

@@ -1,9 +1,5 @@
 <div class="tournaments-container">
 
-    <!-- ==========================
-         PAGE HEADER
-    =========================== -->
-
     <div class="page-header">
 
         <div>
@@ -18,9 +14,7 @@
 
         </div>
 
-        <button
-            class="primary-btn"
-            (click)="openCreateModal()">
+        <button class="primary-btn" (click)="openCreateModal()">
 
             + Add Tournament
 
@@ -39,20 +33,21 @@
     </div>
 
     }
+    @if(errorMessage){
+
+    <div class="error-message">
+
+        {{ errorMessage }}
+
+    </div>
+
+    }
 
     <!-- SEARCH -->
 
     <div class="toolbar">
 
-        <input
-
-            class="search-box"
-
-            type="text"
-
-            placeholder="Search tournaments..."
-
-            [(ngModel)]="searchText">
+        <input class="search-box" type="text" placeholder="Search tournaments..." [(ngModel)]="searchText">
 
     </div>
 
@@ -112,14 +107,8 @@
 
                     <td>
 
-                        <span
-
-                            class="status"
-
-                            [class.live]="tournament.status=='Live'"
-
+                        <span class="status" [class.live]="tournament.status=='Live'"
                             [class.upcoming]="tournament.status=='Upcoming'"
-
                             [class.completed]="tournament.status=='Completed'">
 
                             {{ tournament.status }}
@@ -136,31 +125,19 @@
 
                     <td class="actions">
 
-                        <button
-
-                            class="edit-btn"
-
-                            (click)="editTournament(tournament)">
+                        <button class="edit-btn" (click)="editTournament(tournament)">
 
                             Edit
 
                         </button>
 
-                        <button
-
-                            class="delete-btn"
-
-                            (click)="deleteTournament(tournament.id)">
+                        <button class="delete-btn" (click)="deleteTournament(tournament.id)">
 
                             Delete
 
                         </button>
 
-                        <button
-
-                            class="view-btn"
-
-                            (click)="viewTournament(tournament.id)">
+                        <button class="view-btn" (click)="viewTournament(tournament.id)">
 
                             View
 
@@ -182,13 +159,7 @@
 
     <div class="pagination">
 
-        <button
-
-            class="page-btn"
-
-            (click)="previousPage()"
-
-            [disabled]="currentPage==1">
+        <button class="page-btn" (click)="previousPage()" [disabled]="currentPage==1">
 
             Previous
 
@@ -206,13 +177,7 @@
 
         </span>
 
-        <button
-
-            class="page-btn"
-
-            (click)="nextPage()"
-
-            [disabled]="currentPage==totalPages">
+        <button class="page-btn" (click)="nextPage()" [disabled]="currentPage==totalPages">
 
             Next
 
@@ -234,11 +199,7 @@
 
             </h2>
 
-            <form
-
-                [formGroup]="tournamentForm"
-
-                (ngSubmit)="isEditMode ? updateTournament() : addTournament()">
+            <form [formGroup]="tournamentForm" (ngSubmit)="isEditMode ? updateTournament() : addTournament()">
 
                 <div class="form-group">
 
@@ -248,11 +209,7 @@
 
                     </label>
 
-                    <input
-
-                        type="text"
-
-                        formControlName="name">
+                    <input type="text" formControlName="name">
 
                 </div>
 
@@ -264,11 +221,7 @@
 
                     </label>
 
-                    <input
-
-                        type="date"
-
-                        formControlName="start_date">
+                    <input type="date" formControlName="start_date">
 
                 </div>
 
@@ -280,15 +233,11 @@
 
                     </label>
 
-                    <input
-
-                        type="date"
-
-                        formControlName="end_date">
+                    <input type="date" formControlName="end_date">
 
                 </div>
 
-                <div class="form-group">
+                <!-- <div class="form-group">
 
                     <label>
 
@@ -318,7 +267,7 @@
 
                     </select>
 
-                </div>
+                </div> -->
 
                 <div class="form-group">
 
@@ -332,17 +281,17 @@
 
                         @for(team of teams; track team.id){
 
-                        <label class="team-item">
+                        <label class="team-item" [class.selected]="tournamentForm.value.teams?.includes(team.id)">
 
-                            <input
-
-                                type="checkbox"
-
-                                [value]="team.id"
-
+                            <input type="checkbox" [value]="team.id"
+                                [checked]="tournamentForm.value.teams?.includes(team.id)"
                                 (change)="onTeamChange($event)">
 
-                            {{ team.team_name }}
+                            <span class="team-name">
+
+                                {{ team.team_name }}
+
+                            </span>
 
                         </label>
 
@@ -354,23 +303,13 @@
 
                 <div class="modal-buttons">
 
-                    <button
-
-                        type="button"
-
-                        class="cancel-btn"
-
-                        (click)="closeCreateModal()">
+                    <button type="button" class="cancel-btn" (click)="closeCreateModal()">
 
                         Cancel
 
                     </button>
 
-                    <button
-
-                        class="save-btn"
-
-                        type="submit">
+                    <button class="save-btn" type="submit">
 
                         {{ isEditMode ? 'Update Tournament' : 'Save Tournament' }}
 

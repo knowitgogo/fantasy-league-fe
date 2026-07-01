@@ -1,145 +1,425 @@
+/* ===========================
+   PAGE
+=========================== */
+
 .teams-container {
-    padding: 24px;
-    background: #f8fafc;
-    
+
+    padding: 28px;
+
+    background: #f5f7fb;
+
+    min-height: 100vh;
+
 }
 
-.teams-container h1 {
-    margin-bottom: 24px;
+.page-header {
+
+    margin-bottom: 26px;
+
+}
+
+.page-header h1 {
+
+    margin: 0;
+
+    font-size: 30px;
+
     color: #111827;
-    font-size: 28px;
-    font-weight: 600;
+
 }
 
-/* Team Card */
+.page-header p {
+
+    margin-top: 6px;
+
+    color: #6b7280;
+
+}
+
+/* ===========================
+   GRID
+=========================== */
+
+.teams-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fill, minmax(340px, 380px));
+
+    gap: 22px;
+
+    justify-content: flex-start;
+
+}
+
+/* ===========================
+   CARD
+=========================== */
 
 .team-card {
+
     background: #ffffff;
 
+    border-radius: 16px;
+
     border: 1px solid #e5e7eb;
+
+    padding: 18px;
+
+    transition: .25s;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .05);
+
+}
+
+.team-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+
+}
+
+/* ===========================
+   TOP
+=========================== */
+
+.card-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 14px;
+
+}
+
+.card-top h2 {
+
+    margin: 0;
+
+    font-size: 20px;
+
+    color: #111827;
+
+}
+
+/* ===========================
+   STATUS
+=========================== */
+
+.status {
+
+    padding: 5px 12px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+.status.upcoming {
+
+    background: #fff7ed;
+
+    color: #ea580c;
+
+}
+
+.status.live {
+
+    background: #dcfce7;
+
+    color: #16a34a;
+
+}
+
+.status.completed {
+
+    background: #dbeafe;
+
+    color: #2563eb;
+
+}
+
+/* ===========================
+   MATCH
+=========================== */
+
+.match-box {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    background: #f8fafc;
+
     border-radius: 10px;
 
-    margin-bottom: 18px;
+    padding: 14px;
 
-    overflow: hidden;
+    margin-bottom: 14px;
+
 }
 
-.team-header {
-    background: #2563eb;
-    color: white;
+.team-name {
 
-    padding: 14px 18px;
+    width: 40%;
 
-    font-size: 16px;
-    font-weight: 600;
-}
+    text-align: center;
 
-.team-info {
-    padding: 18px;
-}
-
-.team-info p {
-    margin: 10px 0;
-    color: #374151;
     font-size: 15px;
-}
 
-.team-info strong {
+    font-weight: 600;
+
     color: #111827;
+
 }
 
-/* Button */
+.vs {
 
-.team-info button {
-    margin-top: 12px;
+    color: #2563eb;
 
-    padding: 10px 18px;
+    font-weight: 700;
+
+    font-size: 13px;
+
+}
+
+.match-date {
+
+    margin-bottom: 16px;
+
+    color: #6b7280;
+
+    font-size: 13px;
+
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.actions {
+
+    display: flex;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+
+}
+
+.actions button {
 
     border: none;
-    border-radius: 6px;
 
-    background: #2563eb;
-    color: white;
+    padding: 9px 14px;
+
+    border-radius: 8px;
 
     cursor: pointer;
 
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: .2s;
+
 }
 
-.team-info button:hover {
+.view-btn {
+
+    background: #2563eb;
+
+    color: white;
+
+}
+
+.view-btn:hover {
+
     background: #1d4ed8;
+
 }
 
-/* Expanded Players Section */
+.edit-btn {
+
+    background: #10b981;
+
+    color: white;
+
+}
+
+.edit-btn:hover {
+
+    background: #059669;
+
+}
+
+.delete-btn {
+
+    background: #ef4444;
+
+    color: white;
+
+}
+
+.delete-btn:hover {
+
+    background: #dc2626;
+
+}
+
+.locked-btn {
+
+    background: #e5e7eb;
+
+    color: #6b7280;
+
+}
+
+/* ===========================
+   PLAYERS
+=========================== */
 
 .players-section {
+
     margin-top: 18px;
 
-    padding-top: 15px;
-
     border-top: 1px solid #e5e7eb;
+
+    padding-top: 16px;
+
 }
 
-.players-section h4 {
-    margin-top: 0;
-    margin-bottom: 12px;
+.players-section h3 {
+
+    margin: 0 0 14px;
+
+    font-size: 16px;
 
     color: #111827;
+
 }
 
-.player-item {
-    padding: 8px 12px;
+.players-grid {
 
-    margin-bottom: 8px;
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 10px;
+
+}
+
+.player-card {
 
     background: #f8fafc;
 
-    border-radius: 6px;
+    border: 1px solid #e5e7eb;
 
-    color: #374151;
+    border-radius: 8px;
+
+    padding: 10px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    font-size: 13px;
+
 }
 
-/* Mobile */
+.badges {
 
-@media (max-width: 768px) {
+    display: flex;
+
+    gap: 5px;
+
+}
+
+.captain {
+
+    background: #2563eb;
+
+    color: white;
+
+    padding: 2px 7px;
+
+    border-radius: 30px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+.vice {
+
+    background: #10b981;
+
+    color: white;
+
+    padding: 2px 7px;
+
+    border-radius: 30px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px) {
+
     .teams-container {
-        padding: 15px;
+
+        padding: 18px;
+
     }
 
-    .teams-container h1 {
-        font-size: 24px;
+    .teams-grid {
+
+        grid-template-columns: 1fr;
+
+        justify-content: stretch;
+
     }
 
-    .team-info {
-        padding: 15px;
+    .team-card {
+
+        max-width: 100%;
+
     }
-}
-.players-section {
-  margin-top: 15px;
-  padding-top: 15px;
-  border-top: 1px solid #ddd;
-}
 
-.player-item {
-  padding: 8px 0;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
+    .match-box {
 
-.captain-badge {
-  background: #2563eb;
-  color: white;
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-size: 12px;
-}
+        padding: 12px;
 
-.vc-badge {
-  background: #16a34a;
-  color: white;
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-size: 12px;
+    }
+
+    .actions {
+
+        justify-content: center;
+
+    }
+
+    .players-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
 }

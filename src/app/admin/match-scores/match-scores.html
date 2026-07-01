@@ -17,6 +17,25 @@
     </div>
   </div>
 
+  @if(successMessage){
+
+  <div class="success-message">
+
+    {{ successMessage }}
+
+  </div>
+
+  }
+
+  @if(errorMessage){
+
+  <div class="error-message">
+
+    {{ errorMessage }}
+
+  </div>
+
+  }
   <!-- ==========================
          SCORES TABLE
     =========================== -->
@@ -24,28 +43,45 @@
   <div class="table-card">
     <table>
       <thead>
-        <tr>
-          <th>Player</th>
+        <th>Player</th>
 
-          <th width="220">Fantasy Score</th>
-        </tr>
+        <th width="180">
+
+          Current Score
+
+        </th>
+
+        <th width="220">
+
+          Update Score
+
+        </th>
       </thead>
 
       <tbody>
         @for (player of players; track player.player.id) {
-          <tr>
-            <td>
-              {{ player.player.player_name }}
-            </td>
+        <tr>
+          <td>
+            {{ player.player.player_name }}
+          </td>
 
-            <td>
-              <input
-                class="score-input"
-                type="number"
-                [(ngModel)]="scores[player.player.id]"
-              />
-            </td>
-          </tr>
+          <td>
+
+            <span class="current-score">
+
+              {{ player.current_score }}
+
+            </span>
+
+          </td>
+
+          <td>
+
+            <input class="score-input" type="number" [(ngModel)]="scores[player.player.id]"
+              (ngModelChange)="saveDraft()" />
+
+          </td>
+        </tr>
         }
       </tbody>
     </table>

@@ -2,7 +2,6 @@ import {
   ChangeDetectorRef,
   Component,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { TeamsService } from '../../services/teams';
 import { PlayerService } from '../../services/player';
 import {
@@ -15,7 +14,7 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-teams',
-  imports: [FormsModule, ReactiveFormsModule,RouterLink],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './teams.html',
   styleUrl: './teams.css',
 })
@@ -44,6 +43,8 @@ export class AdminTeamsComponent {
 
   successMessage = '';
 
+  errorMessage = '';
+
   teamForm = new FormGroup({
     name: new FormControl(''),
 
@@ -53,6 +54,11 @@ export class AdminTeamsComponent {
     this.loadTeams();
 
     this.loadPlayers();
+    this.restoreDraft();
+
+    this.teamForm.valueChanges.subscribe(() => {
+      this.saveDraft();
+    });
   }
   loadTeams() {
     this.teamService.getAdminTeams().subscribe({
@@ -131,7 +137,7 @@ export class AdminTeamsComponent {
       .subscribe({
         next: (response: any) => {
           this.successMessage = response.message;
-
+          this.clearDraft();
           this.closeCreateModal();
 
           this.loadTeams();
@@ -148,7 +154,7 @@ export class AdminTeamsComponent {
       .subscribe({
         next: (response: any) => {
           this.successMessage = response.message;
-
+          this.clearDraft();
           this.closeCreateModal();
 
           this.loadTeams();
@@ -162,6 +168,7 @@ export class AdminTeamsComponent {
   openCreateModal() {
     this.showCreateModal = true;
     this.isEditMode = false;
+    this.saveDraft();
   }
 
   closeCreateModal() {
@@ -173,6 +180,8 @@ export class AdminTeamsComponent {
     });
 
     this.editingTeamId = 0;
+    this.clearDraft();
+    this.isEditMode = false;
   }
   editTeam(team: any) {
     this.isEditMode = true;
@@ -186,6 +195,7 @@ export class AdminTeamsComponent {
 
       players: team.players.map((player: any) => player.id),
     });
+    this.saveDraft();
   }
   deleteTeam(id: number) {
     if (!confirm('Delete this team?')) {
@@ -200,11 +210,61 @@ export class AdminTeamsComponent {
       },
 
       error: (error) => {
-        console.log(error);
+        this.errorMessage =
+          error.error?.message || 'Unable to delete team';
+
+        setTimeout(() => {
+          this.errorMessage = '';
+        }, 3000);
       },
     });
   }
   viewTeam(id: number) {
     this.router.navigate(['/admin/teams', id]);
+  }
+
+  //rehydration
+  loadDraft() {
+    const draft = localStorage.getItem('teamFormDraft');
+
+    return draft ? JSON.parse(draft) : null;
+  }
+
+  saveDraft() {
+    const draft = {
+      form: this.teamForm.value,
+
+      showCreateModal: this.showCreateModal,
+
+      isEditMode: this.isEditMode,
+
+      editingTeamId: this.editingTeamId,
+    };
+
+    localStorage.setItem(
+      'teamFormDraft',
+
+      JSON.stringify(draft),
+    );
+  }
+
+  restoreDraft() {
+    const draft = this.loadDraft();
+
+    if (!draft) {
+      return;
+    }
+
+    this.teamForm.patchValue(draft.form);
+
+    this.showCreateModal = draft.showCreateModal;
+
+    this.isEditMode = draft.isEditMode;
+
+    this.editingTeamId = draft.editingTeamId;
+  }
+
+  clearDraft() {
+    localStorage.removeItem('teamFormDraft');
   }
 }

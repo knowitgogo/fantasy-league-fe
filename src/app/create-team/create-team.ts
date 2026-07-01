@@ -16,6 +16,13 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './create-team.css',
 })
 export class CreateTeam {
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private playerService: PlayerService,
+    private fantasyTeamService: FantasyTeamService,
+    private cdr: ChangeDetectorRef,
+  ) {}
   matchId = 0;
   successMessage = '';
   team1Players: any[] = [];
@@ -25,26 +32,21 @@ export class CreateTeam {
   team1Name = '';
 
   team2Name = '';
-
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private playerService: PlayerService,
-    private fantasyTeamService: FantasyTeamService,
-    private cdr: ChangeDetectorRef,
-  ) {}
-
+  isEditMode = false;
   teamName = '';
-
   //to store the fantasy team players oif users
   selectedPlayers: Player[] = [];
-  //error message t show when selectedplayers limit reached
   errorMessage = '';
 
   captain: Player | null = null;
 
   viceCaptain: Player | null = null;
 
+  totalBudget = 100;
+
+  remainingBudget = 100;
+
+  usedBudget = 0;
   ngOnInit() {
     this.matchId = Number(
       this.route.snapshot.paramMap.get('id'),
@@ -60,10 +62,8 @@ export class CreateTeam {
         this.team1Players = data.team1Players;
 
         this.team2Players = data.team2Players;
+        this.restoreDraft();
         this.cdr.detectChanges();
-        // console.log(data);
-        // console.log('Team1', this.team1Players.length);
-        // console.log('Team2', this.team2Players.length);
       });
 
     this.matchId = Number(
@@ -83,7 +83,7 @@ export class CreateTeam {
     // }
 
     const editingTeam = this.fantasyTeamService.editingTeam;
-
+    this.isEditMode = !!editingTeam;
     if (editingTeam) {
       this.teamName = editingTeam.team_name;
 
@@ -99,11 +99,20 @@ export class CreateTeam {
           (player: any) =>
             player.pivot.is_vice_captain === 1,
         ) || null;
+
+      this.usedBudget = editingTeam.players.reduce(
+        (total: number, player: any) =>
+          total + Number(player.player_price),
+
+        0,
+      );
+
+      this.remainingBudget =
+        this.totalBudget - this.usedBudget;
     }
   }
 
   togglePlayer(player: Player) {
-    console.log(player);
     //check the player already exists in selected players
     const exists = this.selectedPlayers.find(
       (p) => p.id === player.id,
@@ -114,6 +123,11 @@ export class CreateTeam {
       this.selectedPlayers = this.selectedPlayers.filter(
         (p) => p.id !== player.id,
       );
+      const price = Number((player as any).player_price);
+
+      this.usedBudget -= price;
+
+      this.remainingBudget += price;
 
       //if player was captain or vice captain if he is not in team remove from captain and vice captain
       if (this.captain && this.captain.id === player.id) {
@@ -131,8 +145,24 @@ export class CreateTeam {
 
         return;
       }
+
+      const price = Number((player as any).player_price);
+
+      if (this.remainingBudget < price) {
+        this.errorMessage =
+          'Not enough budget to select this player';
+
+        return;
+      }
+
       this.selectedPlayers.push(player);
+
+      this.usedBudget += price;
+
+      this.remainingBudget -= price;
     }
+    this.saveDraft();
+    this.clearMessages();
   }
 
   //these methods for disabling the checkboxes after team becomes full
@@ -163,10 +193,9 @@ export class CreateTeam {
 
       return;
     }
-
-    this.errorMessage = '';
-
     this.captain = player;
+    this.saveDraft();
+    this.clearMessages();
   }
 
   setViceCaptain(player: Player) {
@@ -176,10 +205,9 @@ export class CreateTeam {
 
       return;
     }
-
-    this.errorMessage = '';
-
     this.viceCaptain = player;
+    this.saveDraft();
+    this.clearMessages();
   }
 
   //validating the fantasy team and sending to the fantasy team service
@@ -261,17 +289,22 @@ export class CreateTeam {
           next: (response) => {
             this.successMessage =
               'Team Updated Successfully';
-
-            console.log(response);
+            this.clearDraft();
             this.fantasyTeamService.editingTeam = null;
-
-            this.router.navigate(['/my-teams']);
+            console.log('Navigating...');
+            setTimeout(() => {
+              this.router.navigate(['/my-teams']);
+            }, 1000);
           },
 
           error: (error) => {
-            console.log(error);
+            if (error.status === 403) {
+              this.errorMessage = error.error.message;
 
-            this.errorMessage = 'Unable to update team';
+              return;
+            }
+
+            this.errorMessage = 'Unable to save team';
           },
         });
     } else {
@@ -280,16 +313,85 @@ export class CreateTeam {
         .subscribe({
           next: (response) => {
             this.successMessage = 'Team Saved Successfully';
-
-            console.log(response);
+             this.clearDraft();
+            setTimeout(() => {
+              this.router.navigate(['/my-teams']);
+            }, 1000);
           },
 
           error: (error) => {
-            console.log(error);
+            if (
+              error.status === 403 ||
+              error.status === 409
+            ) {
+              this.errorMessage = error.error.message;
+
+              return;
+            }
 
             this.errorMessage = 'Unable to save team';
           },
         });
     }
+
+    this.clearMessages();
+  }
+  clearMessages() {
+    this.errorMessage = '';
+
+    this.successMessage = '';
+  }
+
+  //Rehydration
+  saveDraft() {
+    const draft = {
+      teamName: this.teamName,
+
+      selectedPlayers: this.selectedPlayers,
+
+      captain: this.captain,
+
+      viceCaptain: this.viceCaptain,
+
+      usedBudget: this.usedBudget,
+
+      remainingBudget: this.remainingBudget,
+    };
+
+    localStorage.setItem(
+      'fantasyTeamDraft',
+      JSON.stringify(draft),
+    );
+  }
+  loadDraft() {
+    const draft = localStorage.getItem('fantasyTeamDraft');
+
+    if (!draft) {
+      return null;
+    }
+
+    return JSON.parse(draft);
+  }
+  restoreDraft() {
+    const draft = this.loadDraft();
+
+    if (!draft) {
+      return;
+    }
+
+    this.teamName = draft.teamName;
+
+    this.selectedPlayers = draft.selectedPlayers;
+
+    this.captain = draft.captain;
+
+    this.viceCaptain = draft.viceCaptain;
+
+    this.usedBudget = draft.usedBudget;
+
+    this.remainingBudget = draft.remainingBudget;
+  }
+  clearDraft() {
+    localStorage.removeItem('fantasyTeamDraft');
   }
 }

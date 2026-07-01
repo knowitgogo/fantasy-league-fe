@@ -22,13 +22,8 @@
 
         </div>
 
-        <div class="status-badge"
-
-             [class.live]="tournament?.status=='Live'"
-
-             [class.upcoming]="tournament?.status=='Upcoming'"
-
-             [class.completed]="tournament?.status=='Completed'">
+        <div class="status-badge" [class.live]="tournament?.status=='Live'"
+            [class.upcoming]="tournament?.status=='Upcoming'" [class.completed]="tournament?.status=='Completed'">
 
             {{ tournament?.status }}
 
@@ -115,14 +110,25 @@
             {{ isEditMode ? 'Edit Match' : 'Create Match' }}
 
         </h2>
+        @if(validationMessage){
 
-        <form
+        <div class="validation-error">
 
-            class="match-form"
+            {{ validationMessage }}
 
-            [formGroup]="matchForm"
+        </div>
 
-            (ngSubmit)="isEditMode ? updateMatch() : createMatch()">
+        }
+        @if(successMessage){
+
+        <div class="success-message">
+
+            {{ successMessage }}
+
+        </div>
+
+        }
+        <form class="match-form" [formGroup]="matchForm" (ngSubmit)="isEditMode ? updateMatch() : createMatch()">
 
             <div class="form-group">
 
@@ -192,15 +198,11 @@
 
                 </label>
 
-                <input
-
-                    type="datetime-local"
-
-                    formControlName="match_date">
+                <input type="datetime-local" formControlName="match_date">
 
             </div>
 
-            <div class="form-group">
+            <!-- <div class="form-group">
 
                 <label>
 
@@ -230,11 +232,9 @@
 
                 </select>
 
-            </div>
+            </div> -->
 
-            <button
-                class="primary-btn"
-                type="submit">
+            <button class="primary-btn" type="submit">
 
                 {{ isEditMode ? 'Update Match' : 'Create Match' }}
 
@@ -300,14 +300,8 @@
 
                         <td>
 
-                            <span
-
-                                class="status-badge"
-
-                                [class.live]="match.status=='Live'"
-
+                            <span class="status-badge" [class.live]="match.status=='Live'"
                                 [class.upcoming]="match.status=='Upcoming'"
-
                                 [class.completed]="match.status=='Completed'">
 
                                 {{ match.status }}
@@ -318,49 +312,37 @@
 
                         <td class="actions">
 
-                            <button
-                                class="edit-btn"
-                                (click)="editMatch(match)">
+                            <button class="edit-btn" (click)="editMatch(match)">
 
                                 Edit
 
                             </button>
 
-                            <button
-                                class="delete-btn"
-                                (click)="deleteMatch(match.id)">
+                            <button class="delete-btn" (click)="deleteMatch(match.id)">
 
                                 Delete
 
                             </button>
 
-                            <button
-                                class="view-btn"
-                                (click)="managePlayers(match.id)">
+                            <button class="view-btn" (click)="managePlayers(match.id)">
 
                                 Playing XI
 
                             </button>
 
-                            <button
-                                class="primary-btn"
-                                (click)="manageScores(match.id)">
+                            <button class="primary-btn" (click)="manageScores(match.id)">
 
                                 Scores
 
                             </button>
 
-                            <button
-                                class="secondary-btn"
-                                (click)="generateLeaderboard(match.id)">
+                            <button class="secondary-btn" (click)="generateLeaderboard(match.id)">
 
                                 Generate
 
                             </button>
 
-                            <button
-                                class="primary-btn"
-                                (click)="viewLeaderboard(match.id)">
+                            <button class="primary-btn" (click)="viewLeaderboard(match.id)">
 
                                 Leaderboard
 

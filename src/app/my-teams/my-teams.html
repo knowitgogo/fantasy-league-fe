@@ -1,68 +1,159 @@
 <app-navbar></app-navbar>
 
 <div class="teams-container">
-  <h1>My Teams</h1>
 
-  @for (team of savedTeams; track team.id) {
-    <div class="team-card">
-      <div class="team-header">
-        {{ team.team_name }}
-      </div>
+  <div class="page-header">
 
-      <div class="team-info">
-        <p>
-          <strong>Match:</strong>
-          {{ team.match.team1.team_name }}
-          vs
-          {{ team.match.team2.team_name }}
-        </p>
+    <div>
 
-        <p>
-          <strong>Match Date:</strong>
-          {{ team.match.match_date }}
-        </p>
+      <h1>My Teams</h1>
 
-        <p>
-          <strong>Status:</strong>
-          {{ team.match.status }}
-        </p>
+      <p>
+        View and manage your fantasy teams.
+      </p>
 
-        <button (click)="toggleTeam(team.id)">
-          View Team
-        </button>
-
-        @if (expandedTeamId === team.id) {
-          <div class="players-section">
-            <h3>Selected Players</h3>
-
-            @for (player of team.players; track player.id) {
-              <div class="player-item">
-                {{ player.player_name }}
-
-                @if (player.pivot.is_captain) {
-                  <span class="captain-badge">
-                    Captain
-                  </span>
-                }
-
-                @if (player.pivot.is_vice_captain) {
-                  <span class="vc-badge">
-                    Vice Captain
-                  </span>
-                }
-              </div>
-            }
-          </div>
-        }
-       
-        <button (click)="editTeam(team.id)">
-          Edit Team
-        </button>
-
-        <button (click)="deleteTeam(team.id)">
-          Delete Team
-        </button>
-      </div>
     </div>
-  }
+
+  </div>
+
+  <div class="teams-grid">
+
+    @for (team of savedTeams; track team.id) {
+
+    <div class="team-card">
+
+      <div class="card-top">
+
+        <h2>{{ team.team_name }}</h2>
+
+        <span class="status {{ team.match.status.toLowerCase() }}">
+          {{ team.match.status }}
+        </span>
+
+      </div>
+
+      <div class="match-box">
+
+        <div class="team-name">
+
+          {{ team.match.team1.team_name }}
+
+        </div>
+
+        <div class="vs">
+
+          VS
+
+        </div>
+
+        <div class="team-name">
+
+          {{ team.match.team2.team_name }}
+
+        </div>
+
+      </div>
+
+      <div class="match-date">
+
+        📅 {{ team.match.match_date }}
+
+      </div>
+
+      <div class="actions">
+
+        <button class="view-btn" (click)="toggleTeam(team.id)">
+
+          {{ expandedTeamId === team.id ? 'Hide Team' : 'View Team' }}
+
+        </button>
+
+        @if(team.match.status==='Upcoming'){
+
+        <button class="edit-btn" (click)="editTeam(team.id)">
+
+          Edit
+
+        </button>
+
+        } @else {
+
+        <button class="locked-btn" disabled>
+
+          🔒 Locked
+
+        </button>
+
+        }
+
+        <button class="delete-btn" (click)="deleteTeam(team.id)">
+
+          Delete
+
+        </button>
+
+      </div>
+
+      @if(expandedTeamId===team.id){
+
+      <div class="players-section">
+
+        <h3>
+
+          Selected Players
+
+        </h3>
+
+        <div class="players-grid">
+
+          @for(player of team.players;track player.id){
+
+          <div class="player-card">
+
+            <span>
+
+              {{ player.player_name }}
+
+            </span>
+
+            <div class="badges">
+
+              @if(player.pivot.is_captain){
+
+              <span class="captain">
+
+                C
+
+              </span>
+
+              }
+
+              @if(player.pivot.is_vice_captain){
+
+              <span class="vice">
+
+                VC
+
+              </span>
+
+              }
+
+            </div>
+
+          </div>
+
+          }
+
+        </div>
+
+      </div>
+
+      }
+
+    </div>
+
+    }
+
+  </div>
+
 </div>

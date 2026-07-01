@@ -8,38 +8,28 @@
       Join Fantasy League and start managing tournaments
     </p>
 
-    <form
-      [formGroup]="registerForm"
-      (ngSubmit)="register()"
-    >
-      <input
-        type="text"
-        placeholder="Full Name"
-        formControlName="name"
-      />
+    <form [formGroup]="registerForm" (ngSubmit)="register()">
+      <input type="text" placeholder="Full Name" formControlName="name" />
 
-      <input
-        type="email"
-        placeholder="Email Address"
-        formControlName="email"
-      />
+      <input type="email" placeholder="Email Address" formControlName="email" />
 
-      <input
-        type="password"
-        placeholder="Password"
-        formControlName="password"
-      />
+      <input type="password" placeholder="Password" formControlName="password" />
 
       @if (errorMessage) {
-        <p class="error">
-          {{ errorMessage }}
-        </p>
+      <p class="error">
+        {{ errorMessage }}
+      </p>
       }
+      @if(successMessage){
 
-      <button
-        type="submit"
-        [disabled]="registerForm.invalid"
-      >
+      <div class="success-message">
+
+        {{ successMessage }}
+
+      </div>
+
+      }
+      <button type="submit" [disabled]="registerForm.invalid">
         Create Account
       </button>
 

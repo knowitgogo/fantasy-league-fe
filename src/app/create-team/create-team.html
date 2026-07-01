@@ -1,151 +1,350 @@
 <app-navbar></app-navbar>
+
 <div class="page-container">
+
   <h1>Create Fantasy Team</h1>
 
-  <div class="match-info">Match ID: {{ matchId }}</div>
+  <p class="match-info">
 
-  <div class="selected-section">
+    Match ID : {{ matchId }}
+
+  </p>
+
+
+  <div class="summary-card">
+
     <div class="team-name-section">
-      <label>Fantasy Team Name</label>
 
-      <input
-        type="text"
-        [(ngModel)]="teamName"
-        placeholder="Enter Team Name"
-      />
+      <label>
+
+        📝 Fantasy Team Name
+
+      </label>
+
+      <input type="text" [(ngModel)]="teamName" (ngModelChange)="saveDraft()" placeholder="Enter Fantasy Team Name" />
+
     </div>
-    <h2>
-      Selected Players:
-      {{ selectedPlayers.length }}/11
-    </h2>
+    <div class="budget-card">
+
+      <h2>
+
+        Team Budget
+
+      </h2>
+
+      <!-- <div class="budget-row">
+
+        <span>
+
+          Used
+
+        </span>
+
+        <strong>
+
+          {{ usedBudget }}
+
+        </strong>
+
+      </div>
+
+      <div class="budget-row">
+
+        <span>
+
+          Remaining
+
+        </span>
+
+        <strong>
+
+          {{ remainingBudget }}
+
+        </strong>
+
+      </div> -->
+      <div class="budget-progress">
+
+        <div class="budget-fill" [style.width.%]="(usedBudget / totalBudget) * 100">
+
+        </div>
+
+      </div>
+
+      <div class="budget-percentage">
+
+        {{ usedBudget }} / {{ totalBudget }} Used
+
+      </div>
+
+    </div>
+
+    <div class="progress-section">
+
+      <h2>
+
+        Selected Players
+
+      </h2>
+
+      <div class="player-count">
+
+        {{ selectedPlayers.length }}/11
+
+      </div>
+
+    </div>
 
     @if (errorMessage) {
-      <p class="error-message">
-        {{ errorMessage }}
-      </p>
+
+    <div class="error-message">
+
+      {{ errorMessage }}
+
+    </div>
+
     }
+
     @if (successMessage) {
-      <p class="success-message">
-        {{ successMessage }}
-      </p>
+
+    <div class="success-message">
+
+      {{ successMessage }}
+
+    </div>
+
     }
 
     <div class="leadership">
-      <div class="leader-card">
-        <span>Captain</span>
-        <strong>
-          {{ $any(captain)?.player_name || 'Not Selected' }}
-        </strong>
-      </div>
 
       <div class="leader-card">
-        <span>Vice Captain</span>
-        <strong>
-          {{
-            $any(viceCaptain)?.player_name || 'Not Selected'
-          }}
-        </strong>
-      </div>
-    </div>
 
-    @if (selectedPlayers.length === 0) {
-      <p>No players selected</p>
-    }
-
-    @for (player of selectedPlayers; track player.id) {
-      <div class="selected-player-row">
         <span>
-          {{ $any(player).player_name }}
+
+          ⭐ Captain
+
         </span>
 
-        <div class="action-buttons">
-          <button
-            class="captain-btn"
-            (click)="setCaptain(player)"
-          >
-            Captain
-          </button>
+        <strong>
 
-          <button
-            class="vc-btn"
-            (click)="setViceCaptain(player)"
-          >
-            Vice Captain
-          </button>
-        </div>
+          {{ $any(captain)?.player_name || 'Not Selected' }}
+
+        </strong>
+
       </div>
-    }
-    <div class="action-buttons">
-      <button class="save-btn" (click)="saveTeam()">
-        Save Team
-      </button>
+
+      <div class="leader-card">
+
+        <span>
+
+          🥈 Vice Captain
+
+        </span>
+
+        <strong>
+
+          {{ $any(viceCaptain)?.player_name || 'Not Selected' }}
+
+        </strong>
+
+      </div>
+
     </div>
+
+    <button class="save-btn" (click)="saveTeam()">
+
+      {{ isEditMode
+      ? 'Update Fantasy Team'
+      : 'Save Fantasy Team'
+      }}
+
+    </button>
+
   </div>
 
-  <h2>{{ team1Name }} Players</h2>
 
-  <div class="player-list">
-    @for (
-      matchPlayer of team1Players;
-      track matchPlayer.id
-    ) {
-      <div class="player-card">
-        <input
-          type="checkbox"
-          [checked]="isSelected(matchPlayer.player)"
-          [disabled]="isDisabled(matchPlayer.player)"
-          (change)="togglePlayer(matchPlayer.player)"
-        />
+
+
+  <div class="players-grid">
+
+    <!-- TEAM 1 -->
+
+    <div class="team-column">
+
+      <h2>
+
+        {{ team1Name }}
+
+      </h2>
+
+      @for (matchPlayer of team1Players; track matchPlayer.id) {
+
+      <div class="player-card" [class.selected]="isSelected(matchPlayer.player)">
+
+        <div class="player-left">
+
+          <input type="checkbox" [checked]="isSelected(matchPlayer.player)" [disabled]="isDisabled(matchPlayer.player)"
+            (change)="togglePlayer(matchPlayer.player)" />
+
+        </div>
 
         <div class="player-info">
+
           <div class="player-name">
-            {{ matchPlayer.player.player_name }}
+
+            🏏 {{ matchPlayer.player.player_name }}
+
           </div>
 
           <div class="player-details">
+
             <span>
+
               {{ matchPlayer.player.country }}
+
             </span>
 
             <span>
-              ₹{{ matchPlayer.player.player_price }}
-            </span>
-          </div>
-        </div>
-      </div>
-    }
-  </div>
-  <h2>{{ team2Name }} Players</h2>
 
-  <div class="player-list">
-    @for (
-      matchPlayer of team2Players;
-      track matchPlayer.id
-    ) {
-      <div class="player-card">
-        <input
-          type="checkbox"
-          [checked]="isSelected(matchPlayer.player)"
-          [disabled]="isDisabled(matchPlayer.player)"
-          (change)="togglePlayer(matchPlayer.player)"
-        />
+              ₹{{ matchPlayer.player.player_price }}
+
+            </span>
+
+          </div>
+
+        </div>
+
+        @if (isSelected(matchPlayer.player)) {
+
+        <div class="player-actions">
+
+          <button class="captain-btn" (click)="setCaptain(matchPlayer.player)">
+
+            @if(captain?.id === matchPlayer.player.id){
+
+            ⭐ Captain
+
+            } @else {
+
+            Captain
+
+            }
+
+          </button>
+
+          <button class="vc-btn" (click)="setViceCaptain(matchPlayer.player)">
+
+            @if(viceCaptain?.id === matchPlayer.player.id){
+
+            🥈 Vice
+
+            } @else {
+
+            Vice
+
+            }
+
+          </button>
+
+        </div>
+
+        }
+
+      </div>
+
+      }
+
+    </div>
+
+    <!-- TEAM 2 -->
+
+    <div class="team-column">
+
+      <h2>
+
+        {{ team2Name }}
+
+      </h2>
+
+      @for (matchPlayer of team2Players; track matchPlayer.id) {
+
+      <div class="player-card" [class.selected]="isSelected(matchPlayer.player)">
+
+        <div class="player-left">
+
+          <input type="checkbox" [checked]="isSelected(matchPlayer.player)" [disabled]="isDisabled(matchPlayer.player)"
+            (change)="togglePlayer(matchPlayer.player)" />
+
+        </div>
 
         <div class="player-info">
+
           <div class="player-name">
-            {{ matchPlayer.player.player_name }}
+
+            🏏 {{ matchPlayer.player.player_name }}
+
           </div>
 
           <div class="player-details">
+
             <span>
+
               {{ matchPlayer.player.country }}
+
             </span>
 
             <span>
+
               ₹{{ matchPlayer.player.player_price }}
+
             </span>
+
           </div>
+
         </div>
+
+        @if (isSelected(matchPlayer.player)) {
+
+        <div class="player-actions">
+
+          <button class="captain-btn" (click)="setCaptain(matchPlayer.player)">
+
+            @if(captain?.id === matchPlayer.player.id){
+
+            ⭐ Captain
+
+            } @else {
+
+            Captain
+
+            }
+
+          </button>
+
+          <button class="vc-btn" (click)="setViceCaptain(matchPlayer.player)">
+
+            @if(viceCaptain?.id === matchPlayer.player.id){
+
+            🥈 Vice
+
+            } @else {
+
+            Vice
+
+            }
+
+          </button>
+
+        </div>
+
+        }
+
       </div>
-    }
+
+      }
+
+    </div>
+
   </div>
+
 </div>

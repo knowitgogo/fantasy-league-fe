@@ -2,26 +2,35 @@
    SIDEBAR
 ========================== */
 
-.sidebar {
-    width: 240px;
-    height: 100vh;
+.sidebar{
 
-    position: fixed;
-    top: 0;
-    left: 0;
+    position:fixed;
 
-    background: #111827;
+    top:0;
 
-    display: flex;
-    flex-direction: column;
+    left:0;
 
-    padding: 20px 16px;
+    width:260px;
 
-    border-right: 1px solid #1f2937;
+    height:100vh;
 
-    overflow: hidden;
+    display:flex;
+
+    flex-direction:column;
+
+    padding:20px;
+
+    background:#111827;
+
+    border-right:1px solid #334155;
+
+    overflow:hidden;
+
+    z-index:1000;
+
+    box-sizing:border-box;
+
 }
-
 /* ==========================
    LOGO
 ========================== */
@@ -76,19 +85,19 @@
    NAVIGATION
 ========================== */
 
-nav {
-    flex: 1;
+nav{
 
-    display: flex;
-    flex-direction: column;
+    flex:1;
 
-    gap: 6px;
+    display:flex;
 
-    overflow-y: auto;
+    flex-direction:column;
 
-    scrollbar-width: none;
+    overflow-y:auto;
+
+    scrollbar-width:none;
+
 }
-
 nav::-webkit-scrollbar {
     display: none;
 }
